@@ -190,7 +190,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="11.1" data-path="redes.html"><a href="redes.html#c%C3%B3mo-funcionan"><i class="fa fa-check"></i><b>11.1</b> Cómo funcionan</a></li>
 <li class="chapter" data-level="11.2" data-path="redes.html"><a href="redes.html#procedimiento-2"><i class="fa fa-check"></i><b>11.2</b> Procedimiento</a></li>
 <li class="chapter" data-level="11.3" data-path="redes.html"><a href="redes.html#preparaci%C3%B3n-de-los-datos"><i class="fa fa-check"></i><b>11.3</b> Preparación de los datos</a></li>
-<li class="chapter" data-level="11.4" data-path="redes.html"><a href="redes.html#varias-redes-en-lugar-de-una"><i class="fa fa-check"></i><b>11.4</b> Varias redes en lugar de una</a></li>
+<li class="chapter" data-level="11.4" data-path="redes.html"><a href="redes.html#promedio-de-varias-redes"><i class="fa fa-check"></i><b>11.4</b> Promedio de varias redes</a></li>
 <li class="chapter" data-level="11.5" data-path="redes.html"><a href="redes.html#comparaci%C3%B3n-con-los-dem%C3%A1s-modelos"><i class="fa fa-check"></i><b>11.5</b> Comparación con los demás modelos</a></li>
 <li class="chapter" data-level="11.6" data-path="redes.html"><a href="redes.html#pron%C3%B3stico-2"><i class="fa fa-check"></i><b>11.6</b> Pronóstico</a></li>
 </ul></li>
@@ -236,15 +236,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p><strong>Avance 5 (ARIMA y SARIMA)</strong></p>
 <ul>
 <li>Con <span class="math inline">\(d = 1\)</span> y <span class="math inline">\(D = 1\)</span>, como se decidió en la Unidad 3, R eligió un ARIMA(0,1,2)(1,1,0)<span class="math inline">\(_{12}\)</span> sobre el logaritmo.</li>
-<li>Es el mejor modelo hasta ahora: su MAPE en la prueba es 1,81 %, frente a 2,45 % de Holt-Winters. Acierta casi exacto el pico de diciembre de 2025.</li>
-<li>Sus residuos se comportan como ruido desde 2022. Los meses de la pandemia dejan errores grandes, por eso sus intervalos de confianza deben leerse con cuidado.</li>
-<li>Proyecta un pico de cerca de 182 en diciembre de 2026 y un crecimiento cercano al 10 % hasta agosto de 2027, más que Holt-Winters.</li>
+<li>Su MAPE en la prueba fue 1,81 %, menor que el 2,45 % de Holt-Winters, y pronosticó el pico de diciembre de 2025 con muy poco error.</li>
+<li>Los residuos se comportan como ruido desde 2022. Los meses de la pandemia dejan errores grandes, y por eso sus intervalos de confianza salen más anchos.</li>
+<li>Pronostica cerca de 182 para diciembre de 2026 y un crecimiento de alrededor de 10 % hasta agosto de 2027, el doble de lo que daba Holt-Winters.</li>
 </ul>
 <p><strong>Avance 7 (redes neuronales Elman y Jordan)</strong></p>
 <ul>
-<li>Con los 12 meses anteriores como entradas y el promedio de 10 redes de cada tipo, la red Elman tuvo un MAPE de 2,50 % y la Jordan de 2,55 % en la prueba. Quedan al nivel de Holt-Winters, pero no superan al ARIMA.</li>
-<li>Con una serie de 164 meses y los datos atípicos de la pandemia, el ARIMA sigue siendo el modelo más preciso y el que se recomienda para pronosticar este índice.</li>
-<li>Las redes proyectan un crecimiento más moderado que el ARIMA (entre 3,6 % y 5,0 % hasta agosto de 2027) y no entregan intervalos de confianza.</li>
+<li>Usando los 12 meses anteriores como entradas y promediando 10 redes de cada tipo, la Elman tuvo un MAPE de 2,50 % y la Jordan de 2,55 %. Quedan cerca de Holt-Winters, pero por encima del ARIMA.</li>
+<li>Con solo 164 meses y los datos atípicos de la pandemia, el ARIMA sigue siendo el modelo más preciso para este índice.</li>
+<li>Las redes pronostican un crecimiento menor que el ARIMA (3,6 % y 5,0 % hasta agosto de 2027) y no dan intervalos de confianza.</li>
 </ul>
 
 </div>

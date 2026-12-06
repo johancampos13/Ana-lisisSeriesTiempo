@@ -190,7 +190,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="11.1" data-path="redes.html"><a href="redes.html#c%C3%B3mo-funcionan"><i class="fa fa-check"></i><b>11.1</b> Cómo funcionan</a></li>
 <li class="chapter" data-level="11.2" data-path="redes.html"><a href="redes.html#procedimiento-2"><i class="fa fa-check"></i><b>11.2</b> Procedimiento</a></li>
 <li class="chapter" data-level="11.3" data-path="redes.html"><a href="redes.html#preparaci%C3%B3n-de-los-datos"><i class="fa fa-check"></i><b>11.3</b> Preparación de los datos</a></li>
-<li class="chapter" data-level="11.4" data-path="redes.html"><a href="redes.html#varias-redes-en-lugar-de-una"><i class="fa fa-check"></i><b>11.4</b> Varias redes en lugar de una</a></li>
+<li class="chapter" data-level="11.4" data-path="redes.html"><a href="redes.html#promedio-de-varias-redes"><i class="fa fa-check"></i><b>11.4</b> Promedio de varias redes</a></li>
 <li class="chapter" data-level="11.5" data-path="redes.html"><a href="redes.html#comparaci%C3%B3n-con-los-dem%C3%A1s-modelos"><i class="fa fa-check"></i><b>11.5</b> Comparación con los demás modelos</a></li>
 <li class="chapter" data-level="11.6" data-path="redes.html"><a href="redes.html#pron%C3%B3stico-2"><i class="fa fa-check"></i><b>11.6</b> Pronóstico</a></li>
 </ul></li>
@@ -215,49 +215,17 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
             <section class="normal" id="section-">
 <div id="redes" class="section level1 hasAnchor" number="11">
 <h1><span class="header-section-number">Capítulo 11</span> Redes neuronales Elman y Jordan<a href="redes.html#redes" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p>Este capítulo corresponde al Avance 7. Los modelos anteriores suponen una forma fija para la serie: Holt-Winters la arma con nivel, tendencia y estacionalidad, y ARIMA con una combinación lineal de meses y errores pasados. Una <strong>red neuronal</strong> no parte de una forma fija: aprende la relación entre los meses anteriores y el mes siguiente a partir de los datos, y esa relación puede no ser lineal.</p>
+<p>Este capítulo corresponde al Avance 7. Holt-Winters y ARIMA le imponen una estructura a la serie: el primero la arma con nivel, tendencia y estacionalidad, y el segundo con una combinación lineal de meses y errores pasados. Una red neuronal no parte de una estructura fija. Aprende de los datos cómo se relacionan los meses anteriores con el siguiente, y esa relación no tiene que ser lineal.</p>
 <div id="cómo-funcionan" class="section level2 hasAnchor" number="11.1">
 <h2><span class="header-section-number">11.1</span> Cómo funcionan<a href="redes.html#c%C3%B3mo-funcionan" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Una red neuronal tiene tres partes:</p>
-<ul>
-<li><strong>Entradas:</strong> los datos con los que se pronostica. Aquí son los 12 meses anteriores, porque en el capítulo <a href="rezagos.html#rezagos">4</a> se vio que el mes más relacionado con el actual es el del año anterior (rezago 12).</li>
-<li><strong>Capa oculta:</strong> un grupo de neuronas que combinan las entradas. Cada neurona aprende a reconocer un patrón distinto.</li>
-<li><strong>Salida:</strong> el pronóstico del mes siguiente.</li>
-</ul>
-<p>Las redes <strong>Elman</strong> y <strong>Jordan</strong> son redes <em>recurrentes</em>: además de las entradas, tienen una pequeña memoria llamada capa de contexto. La diferencia entre las dos está en qué guardan en esa memoria:</p>
-<table>
-<colgroup>
-<col width="33%" />
-<col width="33%" />
-<col width="33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th align="left">Red</th>
-<th align="left">Qué guarda en la capa de contexto</th>
-<th align="left">Idea</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">Elman</td>
-<td align="left">El estado de la capa oculta en el paso anterior</td>
-<td align="left">Recuerda los patrones que vio en el mes anterior</td>
-</tr>
-<tr class="even">
-<td align="left">Jordan</td>
-<td align="left">La salida del paso anterior, es decir, su último pronóstico</td>
-<td align="left">Recuerda lo que pronosticó en el mes anterior</td>
-</tr>
-</tbody>
-</table>
-<p>Gracias a esa memoria, las dos redes pueden captar dependencias en el tiempo que una red común no vería. Se ajustan con la librería <code>RSNNS</code>.</p>
+<p>La red recibe unas entradas, en este caso los 12 meses anteriores. Se usan 12 porque en el capítulo <a href="rezagos.html#rezagos">4</a> se vio que cada mes se parece mucho al mismo mes del año anterior. Esas entradas pasan por una capa oculta de neuronas que las combinan, y la salida es el pronóstico del mes siguiente.</p>
+<p>Elman y Jordan son redes recurrentes, es decir, tienen una memoria adicional llamada capa de contexto. Se diferencian en lo que guardan ahí. La red Elman guarda el estado de la capa oculta del paso anterior, o sea los patrones que vio un mes atrás. La red Jordan guarda la salida del paso anterior, que es su último pronóstico. Con esa memoria las dos pueden tener en cuenta lo que pasó antes, algo que una red sin recurrencia no hace. Para ajustarlas se usa el paquete <code>RSNNS</code>.</p>
 </div>
 <div id="procedimiento-2" class="section level2 hasAnchor" number="11.2">
 <h2><span class="header-section-number">11.2</span> Procedimiento<a href="redes.html#procedimiento-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Se usa el mismo periodo de entrenamiento y de prueba de los capítulos <a href="suavizamiento.html#suavizamiento">9</a> y <a href="arima.html#arima">10</a>:</p>
+<p>Se mantienen el entrenamiento y la prueba de los capítulos <a href="suavizamiento.html#suavizamiento">9</a> y <a href="arima.html#arima">10</a>:</p>
 <ol style="list-style-type: decimal">
-<li>Preparar los datos: logaritmo, normalización y matriz de rezagos.</li>
+<li>Preparar los datos (logaritmo, normalización y matriz de rezagos).</li>
 <li>Entrenar cada red con el periodo de entrenamiento.</li>
 <li>Pronosticar los 12 meses de prueba y comparar con los demás modelos.</li>
 <li>Entrenar con toda la serie y pronosticar los siguientes 12 meses.</li>
@@ -265,14 +233,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="preparación-de-los-datos" class="section level2 hasAnchor" number="11.3">
 <h2><span class="header-section-number">11.3</span> Preparación de los datos<a href="redes.html#preparaci%C3%B3n-de-los-datos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Hay tres pasos antes de entrenar:</p>
-<ul>
-<li><strong>Logaritmo:</strong> por la misma razón del capítulo <a href="transformacion.html#transformacion">6</a>, para que la variabilidad no crezca con el nivel.</li>
-<li><strong>Normalización entre 0 y 1:</strong> las neuronas trabajan mejor con valores pequeños y en una misma escala. Se resta el mínimo y se divide por el rango.</li>
-<li><strong>Matriz de rezagos:</strong> la función <code>embed()</code> arma una tabla donde cada fila tiene un mes y sus 12 meses anteriores. La primera columna es lo que la red debe aprender a pronosticar y las otras 12 son las entradas.</li>
-</ul>
-<p>El pronóstico es <strong>recursivo</strong>: la red pronostica el primer mes, ese valor pasa a ser una entrada para pronosticar el segundo, y así hasta completar los 12 meses. Es la misma situación de los otros modelos, que tampoco conocen los datos reales del periodo de prueba.</p>
-<p>Todo esto se reúne en una función, para usar la misma preparación con las dos redes:</p>
+<p>Primero se toma el logaritmo, igual que en el capítulo <a href="transformacion.html#transformacion">6</a>, para que la variabilidad no crezca con el nivel. Luego se normaliza entre 0 y 1 (se resta el mínimo y se divide por el rango), porque las redes se entrenan mejor con valores pequeños. Por último, <code>embed()</code> arma una tabla en la que cada fila tiene un mes y sus 12 meses anteriores: la primera columna es lo que la red debe aprender y las otras 12 son las entradas.</p>
+<p>El pronóstico se hace de forma recursiva. La red pronostica el primer mes, ese valor entra como dato para pronosticar el segundo, y así hasta el mes 12. De esta manera la red no usa datos reales del periodo de prueba, igual que los otros modelos.</p>
+<p>Todo esto queda en una función para aplicarlo igual a las dos redes:</p>
 <div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="redes.html#cb51-1" tabindex="-1"></a><span class="fu">library</span>(RSNNS)</span>
 <span id="cb51-2"><a href="redes.html#cb51-2" tabindex="-1"></a></span>
 <span id="cb51-3"><a href="redes.html#cb51-3" tabindex="-1"></a>red <span class="ot">&lt;-</span> <span class="cf">function</span>(modelo, serie, <span class="at">h =</span> <span class="dv">12</span>, <span class="at">semilla =</span> <span class="dv">1</span>) {</span>
@@ -289,11 +252,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb51-14"><a href="redes.html#cb51-14" tabindex="-1"></a>  }</span>
 <span id="cb51-15"><a href="redes.html#cb51-15" tabindex="-1"></a>  <span class="fu">exp</span>(<span class="fu">tail</span>(historia, h) <span class="sc">*</span> (maximo <span class="sc">-</span> minimo) <span class="sc">+</span> minimo)   <span class="co"># volver a la escala del índice</span></span>
 <span id="cb51-16"><a href="redes.html#cb51-16" tabindex="-1"></a>}</span></code></pre></div>
-<p>Cada red tiene 10 neuronas en la capa oculta (<code>size</code>) y se entrena durante 5000 iteraciones (<code>maxit</code>), con una tasa de aprendizaje de 0,1. Se probaron también 5 neuronas y 1000 iteraciones; esta configuración fue la de menor error para las dos redes.</p>
+<p>Cada red tiene 10 neuronas en la capa oculta (<code>size</code>), se entrena 5000 iteraciones (<code>maxit</code>) y usa una tasa de aprendizaje de 0,1. También se probó con 5 neuronas y con 1000 iteraciones, pero el error fue mayor en las dos redes.</p>
 </div>
-<div id="varias-redes-en-lugar-de-una" class="section level2 hasAnchor" number="11.4">
-<h2><span class="header-section-number">11.4</span> Varias redes en lugar de una<a href="redes.html#varias-redes-en-lugar-de-una" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Una red arranca con pesos al azar, así que dos entrenamientos con los mismos datos pueden dar pronósticos distintos. Al probar, el MAPE de una sola red cambiaba entre 2 % y 7 % según la semilla. Para no depender de la suerte, se entrenan <strong>10 redes de cada tipo</strong> con semillas distintas y se promedian sus pronósticos:</p>
+<div id="promedio-de-varias-redes" class="section level2 hasAnchor" number="11.4">
+<h2><span class="header-section-number">11.4</span> Promedio de varias redes<a href="redes.html#promedio-de-varias-redes" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Los pesos iniciales de una red son aleatorios, así que dos entrenamientos con los mismos datos pueden dar pronósticos diferentes. En las pruebas, el MAPE de una sola red iba de 2 % a 7 % dependiendo de la semilla. Por eso se entrenan 10 redes de cada tipo, cada una con una semilla distinta, y se promedian sus pronósticos:</p>
 <div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="redes.html#cb52-1" tabindex="-1"></a>pronostico_red <span class="ot">&lt;-</span> <span class="cf">function</span>(modelo, serie, <span class="at">h =</span> <span class="dv">12</span>) {</span>
 <span id="cb52-2"><a href="redes.html#cb52-2" tabindex="-1"></a>  todas <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="cf">function</span>(s) <span class="fu">red</span>(modelo, serie, h, s))</span>
 <span id="cb52-3"><a href="redes.html#cb52-3" tabindex="-1"></a>  <span class="fu">ts</span>(<span class="fu">rowMeans</span>(todas), <span class="at">start =</span> <span class="fu">tsp</span>(serie)[<span class="dv">2</span>] <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">12</span>, <span class="at">frequency =</span> <span class="dv">12</span>)</span>
@@ -363,17 +326,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 Figura 11.1: Pronósticos de las redes Elman y Jordan y del ARIMA en el periodo de prueba.
 </p>
 </div>
-<p>Las dos redes funcionan bien: la <strong>Elman</strong> tiene un MAPE de 2,50 % y la <strong>Jordan</strong> de 2,55 %. Quedan casi igual que Holt-Winters (2,45 %) y muy lejos del ingenuo estacional (8,72 %), así que aprendieron el patrón de la serie. Sin embargo, no superan al <strong>ARIMA</strong>, que sigue siendo el mejor con 1,81 %.</p>
-<p>En la Figura <a href="redes.html#fig:red-grafico">11.1</a> se ve cómo falla cada una:</p>
-<ul>
-<li><strong>Elman</strong> acierta el pico de diciembre de 2025, pero se pasa en enero y febrero de 2026 y al final del periodo.</li>
-<li><strong>Jordan</strong> sigue bien los primeros meses, pero se queda corta en abril y mayo de 2026, como le pasó a Holt-Winters.</li>
-</ul>
-<p>Hay una razón para que las redes no ganen aquí: necesitan muchos datos para aprender, y esta serie tiene solo 164 meses, de los cuales los de la pandemia son atípicos. Con pocos datos, un modelo más simple como el ARIMA suele ser más estable.</p>
+<p>La red Elman obtuvo un MAPE de 2,50 % y la Jordan de 2,55 %. Son resultados parecidos a Holt-Winters (2,45 %) y mucho mejores que el ingenuo estacional (8,72 %), lo que muestra que las redes sí aprendieron el patrón de la serie. Aun así, el ARIMA sigue siendo el mejor con 1,81 %.</p>
+<p>En la Figura <a href="redes.html#fig:red-grafico">11.1</a> se ven los errores de cada una. La Elman acierta el pico de diciembre de 2025, pero se pasa en enero y febrero de 2026 y en los últimos meses. La Jordan va bien al principio y se queda corta en abril y mayo de 2026, igual que Holt-Winters.</p>
+<p>Que las redes no superen al ARIMA tiene sentido en este caso. Para aprender bien necesitan muchos datos, y aquí hay solo 164 meses, con varios meses atípicos por la pandemia. Con tan pocos datos un modelo más simple como el ARIMA suele ser más estable.</p>
 </div>
 <div id="pronóstico-2" class="section level2 hasAnchor" number="11.6">
 <h2><span class="header-section-number">11.6</span> Pronóstico<a href="redes.html#pron%C3%B3stico-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Se entrenan de nuevo las dos redes, ahora con toda la serie, y se pronostican los siguientes 12 meses. Para comparar, se incluye el pronóstico del ARIMA del capítulo <a href="arima.html#arima">10</a>:</p>
+<p>Se vuelven a entrenar las dos redes con toda la serie y se pronostican los siguientes 12 meses. Se agrega el pronóstico del ARIMA del capítulo <a href="arima.html#arima">10</a> para comparar:</p>
 <div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="redes.html#cb55-1" tabindex="-1"></a>elman_final  <span class="ot">&lt;-</span> <span class="fu">pronostico_red</span>(elman, y)</span>
 <span id="cb55-2"><a href="redes.html#cb55-2" tabindex="-1"></a>jordan_final <span class="ot">&lt;-</span> <span class="fu">pronostico_red</span>(jordan, y)</span></code></pre></div>
 <div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="redes.html#cb56-1" tabindex="-1"></a><span class="fu">autoplot</span>(<span class="fu">window</span>(y, <span class="at">start =</span> <span class="dv">2022</span>), <span class="at">series =</span> <span class="st">&quot;Real&quot;</span>) <span class="sc">+</span></span>
@@ -478,8 +437,8 @@ Figura 11.2: Pronóstico de septiembre de 2026 a agosto de 2027 con las redes El
 </tr>
 </tbody>
 </table>
-<p>Las dos redes proyectan el mismo patrón de los otros modelos: un pico en diciembre de 2026 y crecimiento hacia 2027. Pero son más prudentes que el ARIMA. El pico de diciembre queda cerca de 173, frente a 182 del ARIMA, y en agosto de 2027 el crecimiento frente a agosto de 2026 es de 3,6 % con Elman y de 5,0 % con Jordan, frente a casi 10 % con ARIMA.</p>
-<p>Esa prudencia tiene una explicación: las redes aprenden dentro del rango de valores que vieron en el entrenamiento y les cuesta pronosticar valores muy por encima del máximo histórico. Por eso tienden a frenar el crecimiento. Además, a diferencia de ARIMA y Holt-Winters, estas redes no entregan intervalos de confianza, solo un valor puntual.</p>
+<p>Las redes muestran el mismo patrón que los otros modelos, con un pico en diciembre de 2026 y crecimiento hacia 2027, pero con valores más bajos que el ARIMA. Para diciembre pronostican cerca de 173, contra 182 del ARIMA. En agosto de 2027 el crecimiento frente a agosto de 2026 es de 3,6 % con Elman y 5,0 % con Jordan, mientras que el ARIMA da casi 10 %.</p>
+<p>Esto pasa porque las redes aprenden dentro del rango de valores del entrenamiento y les cuesta pronosticar muy por encima del máximo que han visto, así que tienden a frenar el crecimiento. Otra diferencia con ARIMA y Holt-Winters es que estas redes dan solo un valor puntual, sin intervalos de confianza.</p>
 
 </div>
 </div>

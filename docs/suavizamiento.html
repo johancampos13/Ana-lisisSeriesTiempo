@@ -190,7 +190,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="11.1" data-path="redes.html"><a href="redes.html#c%C3%B3mo-funcionan"><i class="fa fa-check"></i><b>11.1</b> Cómo funcionan</a></li>
 <li class="chapter" data-level="11.2" data-path="redes.html"><a href="redes.html#procedimiento-2"><i class="fa fa-check"></i><b>11.2</b> Procedimiento</a></li>
 <li class="chapter" data-level="11.3" data-path="redes.html"><a href="redes.html#preparaci%C3%B3n-de-los-datos"><i class="fa fa-check"></i><b>11.3</b> Preparación de los datos</a></li>
-<li class="chapter" data-level="11.4" data-path="redes.html"><a href="redes.html#varias-redes-en-lugar-de-una"><i class="fa fa-check"></i><b>11.4</b> Varias redes en lugar de una</a></li>
+<li class="chapter" data-level="11.4" data-path="redes.html"><a href="redes.html#promedio-de-varias-redes"><i class="fa fa-check"></i><b>11.4</b> Promedio de varias redes</a></li>
 <li class="chapter" data-level="11.5" data-path="redes.html"><a href="redes.html#comparaci%C3%B3n-con-los-dem%C3%A1s-modelos"><i class="fa fa-check"></i><b>11.5</b> Comparación con los demás modelos</a></li>
 <li class="chapter" data-level="11.6" data-path="redes.html"><a href="redes.html#pron%C3%B3stico-2"><i class="fa fa-check"></i><b>11.6</b> Pronóstico</a></li>
 </ul></li>
@@ -339,13 +339,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 Figura 9.1: Pronósticos de los tres modelos Holt-Winters en el periodo de prueba.
 </p>
 </div>
-<p>La Tabla <a href="suavizamiento.html#tab:errores">9.1</a> muestra tres grupos:</p>
-<ul>
-<li><strong>Simple y Holt</strong> fallan por mucho (MAPE de 7,4 % y 6,2 %). No tienen estacionalidad, así que pronostican una línea casi recta y no ven el pico de diciembre.</li>
-<li><strong>El ingenuo estacional</strong> también queda lejos (8,7 %), porque repite el año anterior y no recoge el crecimiento de la serie.</li>
-<li><strong>Los tres Holt-Winters</strong> bajan el error a cerca del 3 %. La diferencia la hace la estacionalidad.</li>
-</ul>
-<p>El mejor es <strong>Holt-Winters sobre el logaritmo</strong>, con un MAPE de 2,45 %. En la Figura <a href="suavizamiento.html#fig:prueba">9.1</a> es el que mejor acierta el pico de diciembre de 2025. Los otros dos se quedan cortos. Los tres fallan de forma parecida entre abril y mayo de 2026, cuando las ventas subieron más de lo que mostraba su historia.</p>
+<p>En la Tabla <a href="suavizamiento.html#tab:errores">9.1</a>, el suavizamiento simple y Holt tienen errores altos (MAPE de 7,4 % y 6,2 %). Como no tienen estacionalidad, pronostican casi una línea recta y no captan el pico de diciembre. El ingenuo estacional tampoco funciona bien (8,7 %), porque repite el año anterior sin tener en cuenta el crecimiento. Los tres Holt-Winters bajan el error a cerca del 3 %, gracias a que sí incluyen la estacionalidad.</p>
+<p>El mejor es Holt-Winters sobre el logaritmo, con un MAPE de 2,45 %. En la Figura <a href="suavizamiento.html#fig:prueba">9.1</a> es el que mejor acierta el pico de diciembre de 2025. Los otros dos se quedan cortos. Los tres fallan de forma parecida entre abril y mayo de 2026, cuando las ventas subieron más de lo que mostraba su historia.</p>
 </div>
 <div id="modelo-elegido" class="section level2 hasAnchor" number="9.5">
 <h2><span class="header-section-number">9.5</span> Modelo elegido<a href="suavizamiento.html#modelo-elegido" class="anchor-section" aria-label="Anchor link to header"></a></h2>

@@ -61,7 +61,7 @@ redes
 cómo-funcionan
 procedimiento-2
 preparación-de-los-datos
-varias-redes-en-lugar-de-una
+promedio-de-varias-redes
 comparación-con-los-demás-modelos
 pronóstico-2
 conclusiones

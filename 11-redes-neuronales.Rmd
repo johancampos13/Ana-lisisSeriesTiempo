@@ -1,44 +1,29 @@
 # Redes neuronales Elman y Jordan {#redes}
 
-Este capítulo corresponde al Avance 7. Los modelos anteriores suponen una forma fija para la serie: Holt-Winters la arma con nivel, tendencia y estacionalidad, y ARIMA con una combinación lineal de meses y errores pasados. Una **red neuronal** no parte de una forma fija: aprende la relación entre los meses anteriores y el mes siguiente a partir de los datos, y esa relación puede no ser lineal.
+Este capítulo corresponde al Avance 7. Holt-Winters y ARIMA le imponen una estructura a la serie: el primero la arma con nivel, tendencia y estacionalidad, y el segundo con una combinación lineal de meses y errores pasados. Una red neuronal no parte de una estructura fija. Aprende de los datos cómo se relacionan los meses anteriores con el siguiente, y esa relación no tiene que ser lineal.
 
 ## Cómo funcionan
 
-Una red neuronal tiene tres partes:
+La red recibe unas entradas, en este caso los 12 meses anteriores. Se usan 12 porque en el capítulo \@ref(rezagos) se vio que cada mes se parece mucho al mismo mes del año anterior. Esas entradas pasan por una capa oculta de neuronas que las combinan, y la salida es el pronóstico del mes siguiente.
 
-- **Entradas:** los datos con los que se pronostica. Aquí son los 12 meses anteriores, porque en el capítulo \@ref(rezagos) se vio que el mes más relacionado con el actual es el del año anterior (rezago 12).
-- **Capa oculta:** un grupo de neuronas que combinan las entradas. Cada neurona aprende a reconocer un patrón distinto.
-- **Salida:** el pronóstico del mes siguiente.
-
-Las redes **Elman** y **Jordan** son redes *recurrentes*: además de las entradas, tienen una pequeña memoria llamada capa de contexto. La diferencia entre las dos está en qué guardan en esa memoria:
-
-| Red | Qué guarda en la capa de contexto | Idea |
-|:--|:--|:--|
-| Elman | El estado de la capa oculta en el paso anterior | Recuerda los patrones que vio en el mes anterior |
-| Jordan | La salida del paso anterior, es decir, su último pronóstico | Recuerda lo que pronosticó en el mes anterior |
-
-Gracias a esa memoria, las dos redes pueden captar dependencias en el tiempo que una red común no vería. Se ajustan con la librería `RSNNS`.
+Elman y Jordan son redes recurrentes, es decir, tienen una memoria adicional llamada capa de contexto. Se diferencian en lo que guardan ahí. La red Elman guarda el estado de la capa oculta del paso anterior, o sea los patrones que vio un mes atrás. La red Jordan guarda la salida del paso anterior, que es su último pronóstico. Con esa memoria las dos pueden tener en cuenta lo que pasó antes, algo que una red sin recurrencia no hace. Para ajustarlas se usa el paquete `RSNNS`.
 
 ## Procedimiento
 
-Se usa el mismo periodo de entrenamiento y de prueba de los capítulos \@ref(suavizamiento) y \@ref(arima):
+Se mantienen el entrenamiento y la prueba de los capítulos \@ref(suavizamiento) y \@ref(arima):
 
-1. Preparar los datos: logaritmo, normalización y matriz de rezagos.
+1. Preparar los datos (logaritmo, normalización y matriz de rezagos).
 2. Entrenar cada red con el periodo de entrenamiento.
 3. Pronosticar los 12 meses de prueba y comparar con los demás modelos.
 4. Entrenar con toda la serie y pronosticar los siguientes 12 meses.
 
 ## Preparación de los datos
 
-Hay tres pasos antes de entrenar:
+Primero se toma el logaritmo, igual que en el capítulo \@ref(transformacion), para que la variabilidad no crezca con el nivel. Luego se normaliza entre 0 y 1 (se resta el mínimo y se divide por el rango), porque las redes se entrenan mejor con valores pequeños. Por último, `embed()` arma una tabla en la que cada fila tiene un mes y sus 12 meses anteriores: la primera columna es lo que la red debe aprender y las otras 12 son las entradas.
 
-- **Logaritmo:** por la misma razón del capítulo \@ref(transformacion), para que la variabilidad no crezca con el nivel.
-- **Normalización entre 0 y 1:** las neuronas trabajan mejor con valores pequeños y en una misma escala. Se resta el mínimo y se divide por el rango.
-- **Matriz de rezagos:** la función `embed()` arma una tabla donde cada fila tiene un mes y sus 12 meses anteriores. La primera columna es lo que la red debe aprender a pronosticar y las otras 12 son las entradas.
+El pronóstico se hace de forma recursiva. La red pronostica el primer mes, ese valor entra como dato para pronosticar el segundo, y así hasta el mes 12. De esta manera la red no usa datos reales del periodo de prueba, igual que los otros modelos.
 
-El pronóstico es **recursivo**: la red pronostica el primer mes, ese valor pasa a ser una entrada para pronosticar el segundo, y así hasta completar los 12 meses. Es la misma situación de los otros modelos, que tampoco conocen los datos reales del periodo de prueba.
-
-Todo esto se reúne en una función, para usar la misma preparación con las dos redes:
+Todo esto queda en una función para aplicarlo igual a las dos redes:
 
 ```{r red-funcion}
 library(RSNNS)
@@ -59,11 +44,11 @@ red <- function(modelo, serie, h = 12, semilla = 1) {
 }
 ```
 
-Cada red tiene 10 neuronas en la capa oculta (`size`) y se entrena durante 5000 iteraciones (`maxit`), con una tasa de aprendizaje de 0,1. Se probaron también 5 neuronas y 1000 iteraciones; esta configuración fue la de menor error para las dos redes.
+Cada red tiene 10 neuronas en la capa oculta (`size`), se entrena 5000 iteraciones (`maxit`) y usa una tasa de aprendizaje de 0,1. También se probó con 5 neuronas y con 1000 iteraciones, pero el error fue mayor en las dos redes.
 
-## Varias redes en lugar de una
+## Promedio de varias redes
 
-Una red arranca con pesos al azar, así que dos entrenamientos con los mismos datos pueden dar pronósticos distintos. Al probar, el MAPE de una sola red cambiaba entre 2 % y 7 % según la semilla. Para no depender de la suerte, se entrenan **10 redes de cada tipo** con semillas distintas y se promedian sus pronósticos:
+Los pesos iniciales de una red son aleatorios, así que dos entrenamientos con los mismos datos pueden dar pronósticos diferentes. En las pruebas, el MAPE de una sola red iba de 2 % a 7 % dependiendo de la semilla. Por eso se entrenan 10 redes de cada tipo, cada una con una semilla distinta, y se promedian sus pronósticos:
 
 ```{r red-prueba}
 pronostico_red <- function(modelo, serie, h = 12) {
@@ -94,18 +79,15 @@ autoplot(window(y, start = 2022), series = "Real") +
   labs(x = "Año", y = "Índice", colour = "")
 ```
 
-Las dos redes funcionan bien: la **Elman** tiene un MAPE de 2,50 % y la **Jordan** de 2,55 %. Quedan casi igual que Holt-Winters (2,45 %) y muy lejos del ingenuo estacional (8,72 %), así que aprendieron el patrón de la serie. Sin embargo, no superan al **ARIMA**, que sigue siendo el mejor con 1,81 %.
+La red Elman obtuvo un MAPE de 2,50 % y la Jordan de 2,55 %. Son resultados parecidos a Holt-Winters (2,45 %) y mucho mejores que el ingenuo estacional (8,72 %), lo que muestra que las redes sí aprendieron el patrón de la serie. Aun así, el ARIMA sigue siendo el mejor con 1,81 %.
 
-En la Figura \@ref(fig:red-grafico) se ve cómo falla cada una:
+En la Figura \@ref(fig:red-grafico) se ven los errores de cada una. La Elman acierta el pico de diciembre de 2025, pero se pasa en enero y febrero de 2026 y en los últimos meses. La Jordan va bien al principio y se queda corta en abril y mayo de 2026, igual que Holt-Winters.
 
-- **Elman** acierta el pico de diciembre de 2025, pero se pasa en enero y febrero de 2026 y al final del periodo.
-- **Jordan** sigue bien los primeros meses, pero se queda corta en abril y mayo de 2026, como le pasó a Holt-Winters.
-
-Hay una razón para que las redes no ganen aquí: necesitan muchos datos para aprender, y esta serie tiene solo 164 meses, de los cuales los de la pandemia son atípicos. Con pocos datos, un modelo más simple como el ARIMA suele ser más estable.
+Que las redes no superen al ARIMA tiene sentido en este caso. Para aprender bien necesitan muchos datos, y aquí hay solo 164 meses, con varios meses atípicos por la pandemia. Con tan pocos datos un modelo más simple como el ARIMA suele ser más estable.
 
 ## Pronóstico
 
-Se entrenan de nuevo las dos redes, ahora con toda la serie, y se pronostican los siguientes 12 meses. Para comparar, se incluye el pronóstico del ARIMA del capítulo \@ref(arima):
+Se vuelven a entrenar las dos redes con toda la serie y se pronostican los siguientes 12 meses. Se agrega el pronóstico del ARIMA del capítulo \@ref(arima) para comparar:
 
 ```{r red-final}
 elman_final  <- pronostico_red(elman, y)
@@ -129,6 +111,6 @@ knitr::kable(tabla_redes, digits = 1, row.names = FALSE,
              caption = "Pronóstico del índice de ventas reales con las redes neuronales y con ARIMA (2019 = 100).")
 ```
 
-Las dos redes proyectan el mismo patrón de los otros modelos: un pico en diciembre de 2026 y crecimiento hacia 2027. Pero son más prudentes que el ARIMA. El pico de diciembre queda cerca de 173, frente a 182 del ARIMA, y en agosto de 2027 el crecimiento frente a agosto de 2026 es de 3,6 % con Elman y de 5,0 % con Jordan, frente a casi 10 % con ARIMA.
+Las redes muestran el mismo patrón que los otros modelos, con un pico en diciembre de 2026 y crecimiento hacia 2027, pero con valores más bajos que el ARIMA. Para diciembre pronostican cerca de 173, contra 182 del ARIMA. En agosto de 2027 el crecimiento frente a agosto de 2026 es de 3,6 % con Elman y 5,0 % con Jordan, mientras que el ARIMA da casi 10 %.
 
-Esa prudencia tiene una explicación: las redes aprenden dentro del rango de valores que vieron en el entrenamiento y les cuesta pronosticar valores muy por encima del máximo histórico. Por eso tienden a frenar el crecimiento. Además, a diferencia de ARIMA y Holt-Winters, estas redes no entregan intervalos de confianza, solo un valor puntual.
+Esto pasa porque las redes aprenden dentro del rango de valores del entrenamiento y les cuesta pronosticar muy por encima del máximo que han visto, así que tienden a frenar el crecimiento. Otra diferencia con ARIMA y Holt-Winters es que estas redes dan solo un valor puntual, sin intervalos de confianza.

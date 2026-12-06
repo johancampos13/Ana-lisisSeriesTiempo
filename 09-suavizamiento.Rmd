@@ -66,13 +66,9 @@ autoplot(window(y, start = 2022), series = "Real") +
   labs(x = "Año", y = "Índice", colour = "")
 ```
 
-La Tabla \@ref(tab:errores) muestra tres grupos:
+En la Tabla \@ref(tab:errores), el suavizamiento simple y Holt tienen errores altos (MAPE de 7,4 % y 6,2 %). Como no tienen estacionalidad, pronostican casi una línea recta y no captan el pico de diciembre. El ingenuo estacional tampoco funciona bien (8,7 %), porque repite el año anterior sin tener en cuenta el crecimiento. Los tres Holt-Winters bajan el error a cerca del 3 %, gracias a que sí incluyen la estacionalidad.
 
-- **Simple y Holt** fallan por mucho (MAPE de 7,4 % y 6,2 %). No tienen estacionalidad, así que pronostican una línea casi recta y no ven el pico de diciembre.
-- **El ingenuo estacional** también queda lejos (8,7 %), porque repite el año anterior y no recoge el crecimiento de la serie.
-- **Los tres Holt-Winters** bajan el error a cerca del 3 %. La diferencia la hace la estacionalidad.
-
-El mejor es **Holt-Winters sobre el logaritmo**, con un MAPE de 2,45 %. En la Figura \@ref(fig:prueba) es el que mejor acierta el pico de diciembre de 2025. Los otros dos se quedan cortos. Los tres fallan de forma parecida entre abril y mayo de 2026, cuando las ventas subieron más de lo que mostraba su historia.
+El mejor es Holt-Winters sobre el logaritmo, con un MAPE de 2,45 %. En la Figura \@ref(fig:prueba) es el que mejor acierta el pico de diciembre de 2025. Los otros dos se quedan cortos. Los tres fallan de forma parecida entre abril y mayo de 2026, cuando las ventas subieron más de lo que mostraba su historia.
 
 ## Modelo elegido
 
