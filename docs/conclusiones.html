@@ -4,18 +4,18 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Capítulo 10 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia</title>
-  <meta name="description" content="Capítulo 10 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
+  <title>Capítulo 11 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia</title>
+  <meta name="description" content="Capítulo 11 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
   <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Capítulo 10 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
+  <meta property="og:title" content="Capítulo 11 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
   <meta property="og:type" content="book" />
   
   
   
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Capítulo 10 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
+  <meta name="twitter:title" content="Capítulo 11 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
   
   
   
@@ -29,7 +29,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   
   
-<link rel="prev" href="suavizamiento.html"/>
+<link rel="prev" href="arima.html"/>
 <link rel="next" href="fuentes.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
@@ -177,7 +177,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="9.5" data-path="suavizamiento.html"><a href="suavizamiento.html#modelo-elegido"><i class="fa fa-check"></i><b>9.5</b> Modelo elegido</a></li>
 <li class="chapter" data-level="9.6" data-path="suavizamiento.html"><a href="suavizamiento.html#pron%C3%B3stico"><i class="fa fa-check"></i><b>9.6</b> Pronóstico</a></li>
 </ul></li>
-<li class="chapter" data-level="10" data-path="conclusiones.html"><a href="conclusiones.html"><i class="fa fa-check"></i><b>10</b> Conclusiones</a></li>
+<li class="chapter" data-level="10" data-path="arima.html"><a href="arima.html"><i class="fa fa-check"></i><b>10</b> Modelos ARIMA y SARIMA</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="arima.html"><a href="arima.html#procedimiento-1"><i class="fa fa-check"></i><b>10.1</b> Procedimiento</a></li>
+<li class="chapter" data-level="10.2" data-path="arima.html"><a href="arima.html#modelos-1"><i class="fa fa-check"></i><b>10.2</b> Modelos</a></li>
+<li class="chapter" data-level="10.3" data-path="arima.html"><a href="arima.html#revisi%C3%B3n-de-los-residuos"><i class="fa fa-check"></i><b>10.3</b> Revisión de los residuos</a></li>
+<li class="chapter" data-level="10.4" data-path="arima.html"><a href="arima.html#comparaci%C3%B3n-con-holt-winters"><i class="fa fa-check"></i><b>10.4</b> Comparación con Holt-Winters</a></li>
+<li class="chapter" data-level="10.5" data-path="arima.html"><a href="arima.html#pron%C3%B3stico-1"><i class="fa fa-check"></i><b>10.5</b> Pronóstico</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="conclusiones.html"><a href="conclusiones.html"><i class="fa fa-check"></i><b>11</b> Conclusiones</a></li>
 <li class="chapter" data-level="" data-path="fuentes.html"><a href="fuentes.html"><i class="fa fa-check"></i>Fuentes</a></li>
 </ul>
 
@@ -196,8 +204,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
           <div class="page-inner">
 
             <section class="normal" id="section-">
-<div id="conclusiones" class="section level1 hasAnchor" number="10">
-<h1><span class="header-section-number">Capítulo 10</span> Conclusiones<a href="conclusiones.html#conclusiones" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="conclusiones" class="section level1 hasAnchor" number="11">
+<h1><span class="header-section-number">Capítulo 11</span> Conclusiones<a href="conclusiones.html#conclusiones" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p><strong>Unidad 2</strong></p>
 <ul>
 <li>El promedio móvil de orden 12 elimina la estacionalidad y deja ver una tendencia creciente, con una caída en 2020 por la pandemia y otra en 2023.</li>
@@ -216,7 +224,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li>Holt-Winters baja el error a cerca del 3 %. El mejor modelo es Holt-Winters sobre el logaritmo, con un MAPE de 2,45 %. Esto confirma que trabajar en logaritmos, como se decidió en la Unidad 3, también mejora el pronóstico.</li>
 <li>El modelo proyecta que el índice siga creciendo hasta agosto de 2027, con el pico usual en diciembre de 2026.</li>
 </ul>
-<p>Lo que sigue es ajustar un modelo ARIMA estacional sobre el logaritmo con <span class="math inline">\(d = 1\)</span> y <span class="math inline">\(D = 1\)</span>, como se concluyó en la Unidad 3, y compararlo con Holt-Winters sobre el mismo periodo de prueba.</p>
+<p><strong>Avance 5 (ARIMA y SARIMA)</strong></p>
+<ul>
+<li>Con <span class="math inline">\(d = 1\)</span> y <span class="math inline">\(D = 1\)</span>, como se decidió en la Unidad 3, R eligió un ARIMA(0,1,2)(1,1,0)<span class="math inline">\(_{12}\)</span> sobre el logaritmo.</li>
+<li>Es el mejor modelo hasta ahora: su MAPE en la prueba es 1,81 %, frente a 2,45 % de Holt-Winters. Acierta casi exacto el pico de diciembre de 2025.</li>
+<li>Sus residuos se comportan como ruido desde 2022. Los meses de la pandemia dejan errores grandes, por eso sus intervalos de confianza deben leerse con cuidado.</li>
+<li>Proyecta un pico de cerca de 182 en diciembre de 2026 y un crecimiento cercano al 10 % hasta agosto de 2027, más que Holt-Winters.</li>
+</ul>
 
 </div>
             </section>
@@ -224,7 +238,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
           </div>
         </div>
       </div>
-<a href="suavizamiento.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="arima.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
 <a href="fuentes.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>

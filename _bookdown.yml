@@ -12,8 +12,9 @@ rmd_files:
   - 07-descomposicion.Rmd
   - 08-estacionariedad.Rmd
   - 09-suavizamiento.Rmd
-  - 10-conclusiones.Rmd
-  - 11-fuentes.Rmd
+  - 10-arima.Rmd
+  - 11-conclusiones.Rmd
+  - 12-fuentes.Rmd
 language:
   label:
     fig: "Figura "

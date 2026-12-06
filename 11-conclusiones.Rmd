@@ -18,4 +18,9 @@
 - Holt-Winters baja el error a cerca del 3 %. El mejor modelo es Holt-Winters sobre el logaritmo, con un MAPE de 2,45 %. Esto confirma que trabajar en logaritmos, como se decidió en la Unidad 3, también mejora el pronóstico.
 - El modelo proyecta que el índice siga creciendo hasta agosto de 2027, con el pico usual en diciembre de 2026.
 
-Lo que sigue es ajustar un modelo ARIMA estacional sobre el logaritmo con $d = 1$ y $D = 1$, como se concluyó en la Unidad 3, y compararlo con Holt-Winters sobre el mismo periodo de prueba.
+**Avance 5 (ARIMA y SARIMA)**
+
+- Con $d = 1$ y $D = 1$, como se decidió en la Unidad 3, R eligió un ARIMA(0,1,2)(1,1,0)$_{12}$ sobre el logaritmo.
+- Es el mejor modelo hasta ahora: su MAPE en la prueba es 1,81 %, frente a 2,45 % de Holt-Winters. Acierta casi exacto el pico de diciembre de 2025.
+- Sus residuos se comportan como ruido desde 2022. Los meses de la pandemia dejan errores grandes, por eso sus intervalos de confianza deben leerse con cuidado.
+- Proyecta un pico de cerca de 182 en diciembre de 2026 y un crecimiento cercano al 10 % hasta agosto de 2027, más que Holt-Winters.

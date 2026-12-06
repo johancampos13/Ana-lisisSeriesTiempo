@@ -10,14 +10,15 @@ Mini libro en bookdown sobre el índice mensual de ventas reales del comercio mi
 - **Unidad 2 – Promedio móvil, rezagos y estacionalidad:** capítulos 2 a 5 del libro
 - **Unidad 3 – Transformación, descomposición, estacionariedad y diferenciación:** capítulos 6 a 8 del libro
 - **Unidad 4 – Suavizamiento exponencial y Holt-Winters:** capítulo 9 del libro
-- **Conclusiones:** capítulo 10
-- **PDF de las entregas:** [`entregables/`](entregables/) (Avances 2, 3 y 4)
+- **Avance 5 – ARIMA y SARIMA:** capítulo 10 del libro
+- **Conclusiones:** capítulo 11
+- **PDF de las entregas:** [`entregables/`](entregables/) (Avances 2 a 5)
 
 ## Estructura
 
 | Archivo | Contenido |
 |:--|:--|
-| `index.Rmd`, `01-*.Rmd` … `11-*.Rmd` | Capítulos del libro |
+| `index.Rmd`, `01-*.Rmd` … `12-*.Rmd` | Capítulos del libro |
 | `_bookdown.yml`, `_output.yml` | Configuración de bookdown |
 | `R/preparar_datos.R` | Extrae la serie del anexo del DANE y genera `datos/ventas_reales_minorista.csv` |
 | `R/compilar.R` | Compila el libro en `docs/` (carpeta publicada con GitHub Pages) |

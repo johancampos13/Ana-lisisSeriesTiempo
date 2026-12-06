@@ -15,6 +15,11 @@ tab:errores
 fig:prueba
 fig:pronostico
 tab:tabla-pronostico
+fig:residuos
+tab:arima-errores
+fig:arima-prueba
+fig:arima-pronostico
+tab:arima-tabla
 propuesta-unidad-1
 datos
 promedio-movil
@@ -42,4 +47,10 @@ modelos
 comparación
 modelo-elegido
 pronóstico
+arima
+procedimiento-1
+modelos-1
+revisión-de-los-residuos
+comparación-con-holt-winters
+pronóstico-1
 conclusiones

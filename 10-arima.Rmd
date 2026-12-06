@@ -1,0 +1,112 @@
+# Modelos ARIMA y SARIMA {#arima}
+
+Este capítulo corresponde al Avance 5. Holt-Winters pronostica a partir de un nivel, una tendencia y una estacionalidad que se van actualizando. Un modelo **ARIMA** sigue otro camino: explica cada mes a partir de los meses anteriores y de los errores que el modelo cometió en esos meses. Cuando además tiene en cuenta lo que pasó en el mismo mes del año anterior, se llama **SARIMA** (ARIMA estacional).
+
+Un SARIMA se escribe como ARIMA$(p,d,q)(P,D,Q)_{12}$:
+
+| Parte | Qué significa |
+|:--|:--|
+| $p$ | Cuántos meses anteriores usa el modelo (parte autorregresiva) |
+| $d$ | Cuántas diferencias regulares se aplican |
+| $q$ | Cuántos errores de meses anteriores usa (parte de media móvil) |
+| $P$, $D$, $Q$ | Lo mismo, pero con saltos de 12 meses (parte estacional) |
+
+En la Unidad 3 ya se resolvieron dos de estas decisiones. La serie se trabaja en logaritmos y necesita una diferencia regular y una estacional, así que $d = 1$ y $D = 1$. Falta elegir $p$, $q$, $P$ y $Q$.
+
+## Procedimiento
+
+Se siguen los mismos pasos del capítulo \@ref(suavizamiento), con el mismo periodo de entrenamiento y de prueba, para que la comparación sea justa:
+
+1. Ajustar los modelos con el periodo de entrenamiento (enero de 2013 a agosto de 2025).
+2. Revisar que los residuos se comporten como ruido.
+3. Pronosticar el periodo de prueba (septiembre de 2025 a agosto de 2026) y comparar con Holt-Winters.
+4. Ajustar el mejor modelo con toda la serie y pronosticar los siguientes 12 meses.
+
+## Modelos
+
+Se prueban dos modelos:
+
+- **El que elige R:** la función `auto.arima()` prueba varias combinaciones de $p$, $q$, $P$ y $Q$ y se queda con la de menor AIC, un criterio que premia el buen ajuste pero castiga los modelos con demasiados términos. Se le indica que use $d = 1$, $D = 1$ y el logaritmo (`lambda = 0`).
+- **El modelo de aerolínea**, ARIMA$(0,1,1)(0,1,1)_{12}$. Es el que sugería la ACF de la serie diferenciada en los capítulos \@ref(rezagos) y \@ref(estacionariedad), y es un modelo clásico para series mensuales con tendencia y estacionalidad.
+
+```{r arima-auto}
+ajuste <- auto.arima(train, d = 1, D = 1, lambda = 0)
+ajuste
+```
+
+```{r arima-aerolinea}
+aerolinea <- Arima(train, order = c(0, 1, 1), seasonal = c(0, 1, 1), lambda = 0)
+aerolinea
+```
+
+R elige un **ARIMA(0,1,2)(1,1,0)$_{12}$**. Sus términos se leen así:
+
+- **Dos términos de media móvil (ma1 y ma2, negativos):** el modelo corrige parte de los errores de los dos meses anteriores. Si un mes las ventas superaron lo esperado, el pronóstico de los meses siguientes no sube todo ese exceso.
+- **Un término autorregresivo estacional (sar1, negativo):** si un mes creció más de lo normal frente al año anterior, parte de ese salto se devuelve al año siguiente.
+
+En el modelo de aerolínea, el término estacional (sma1) queda en −1, el límite permitido. Eso indica que el modelo está forzado; por esa razón `auto.arima()` no lo elige, aunque su AIC sea menor.
+
+## Revisión de los residuos
+
+Un buen modelo deja en los residuos solo ruido: errores sin patrón y sin relación entre un mes y otro. La función `checkresiduals()` muestra los residuos en el tiempo, su ACF y su histograma, y aplica la prueba de Ljung-Box, cuya hipótesis nula es que no hay autocorrelación en los residuos.
+
+```{r residuos, fig.height=5, fig.cap="Residuos del modelo ARIMA(0,1,2)(1,1,0) en el periodo de entrenamiento."}
+checkresiduals(ajuste)
+```
+
+La prueba da un valor p menor a 0,05, así que quedan relaciones sin explicar. La Figura \@ref(fig:residuos) muestra de dónde vienen: los residuos más grandes están en 2020 y 2021, cuando la pandemia sacó la serie de su comportamiento normal, y esos meses son los que más pesan en la prueba. En los años recientes, que son los que más importan para pronosticar, los residuos sí se comportan como ruido:
+
+```{r residuos-recientes}
+Box.test(window(residuals(ajuste), start = 2022), lag = 24, type = "Ljung-Box")
+```
+
+Desde 2022 el valor p es alto, así que no hay evidencia de autocorrelación. La conclusión práctica es que el modelo sirve para pronosticar, pero sus intervalos de confianza deben leerse con cuidado, porque los meses de la pandemia los hacen más anchos de lo que serían en condiciones normales.
+
+## Comparación con Holt-Winters
+
+Los dos modelos ARIMA se agregan a la lista de modelos del capítulo \@ref(suavizamiento) y se evalúan con las mismas medidas de error:
+
+```{r arima-errores}
+modelos[["ARIMA(0,1,2)(1,1,0)"]] <- forecast(ajuste, h = h)
+modelos[["Aerolínea (0,1,1)(0,1,1)"]] <- forecast(aerolinea, h = h)
+
+elegidos <- c("ARIMA(0,1,2)(1,1,0)", "Aerolínea (0,1,1)(0,1,1)",
+              "Holt-Winters sobre log", "Ingenuo estacional")
+errores <- t(sapply(modelos[elegidos], function(m) accuracy(m, test)["Test set", c("RMSE", "MAPE")]))
+knitr::kable(errores, digits = 2, caption = "Error de los modelos ARIMA frente a Holt-Winters en el periodo de prueba.")
+```
+
+```{r arima-prueba, fig.cap="Pronósticos del ARIMA y de Holt-Winters en el periodo de prueba."}
+autoplot(window(y, start = 2022), series = "Real") +
+  autolayer(modelos[["ARIMA(0,1,2)(1,1,0)"]]$mean, series = "ARIMA") +
+  autolayer(modelos[["Holt-Winters sobre log"]]$mean, series = "HW sobre log") +
+  scale_colour_manual(values = c(Real = "black", ARIMA = "darkgreen", "HW sobre log" = "darkred")) +
+  labs(x = "Año", y = "Índice", colour = "")
+```
+
+El **ARIMA(0,1,2)(1,1,0)** es el mejor modelo hasta ahora, con un MAPE de 1,81 %, frente a 2,45 % de Holt-Winters sobre el logaritmo. En la Figura \@ref(fig:arima-prueba) se ve por qué: acierta casi exacto el pico de diciembre de 2025 (167,9 frente a 168,0 reales) y se queda menos corto entre abril y mayo de 2026, los meses que más le costaron a Holt-Winters.
+
+El modelo de aerolínea queda por detrás de los dos (2,68 %), lo que confirma que no era la mejor opción para esta serie.
+
+## Pronóstico
+
+Se ajusta el mismo modelo con toda la serie y se pronostican los siguientes 12 meses:
+
+```{r arima-final}
+final_arima <- Arima(y, order = c(0, 1, 2), seasonal = c(1, 1, 0), lambda = 0)
+pron_arima <- forecast(final_arima, h = 12)
+```
+
+```{r arima-pronostico, fig.cap="Pronóstico del ARIMA de septiembre de 2026 a agosto de 2027, con intervalos de 80 % y 95 %."}
+autoplot(pron_arima, include = 60) + labs(title = "", x = "Año", y = "Índice")
+```
+
+```{r arima-tabla}
+knitr::kable(as.data.frame(pron_arima), digits = 1,
+             col.names = c("Pronóstico", "Inf. 80 %", "Sup. 80 %", "Inf. 95 %", "Sup. 95 %"),
+             caption = "Pronóstico del índice de ventas reales con ARIMA (2019 = 100).")
+```
+
+El ARIMA proyecta un pico de cerca de 182 en diciembre de 2026, muy parecido al de Holt-Winters. La diferencia está en el ritmo de crecimiento: en agosto de 2027 el ARIMA llega a 152, cerca de 10 % más que en agosto de 2026, mientras que Holt-Winters esperaba alrededor de 5 %. El ARIMA le da más peso al crecimiento fuerte de los últimos meses.
+
+Como el ARIMA tuvo menor error en la prueba, se toma como el modelo de referencia. Su pronóstico es más optimista, así que conviene seguirlo con los nuevos datos que publique el DANE.
