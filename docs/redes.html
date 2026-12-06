@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es" xml:lang="es">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Capítulo 11 Redes neuronales Elman y Jordan | Pronóstico de ventas reales del comercio minorista en Colombia</title>
+  <meta name="description" content="Capítulo 11 Redes neuronales Elman y Jordan | Pronóstico de ventas reales del comercio minorista en Colombia" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Capítulo 11 Redes neuronales Elman y Jordan | Pronóstico de ventas reales del comercio minorista en Colombia" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Capítulo 11 Redes neuronales Elman y Jordan | Pronóstico de ventas reales del comercio minorista en Colombia" />
+  
+  
+  
+
+<meta name="author" content="Johan David Perdomo Campos" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="arima.html"/>
+<link rel="next" href="conclusiones.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><strong>Análisis de Series de Tiempo</strong></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Presentación</a></li>
+<li class="chapter" data-level="1" data-path="propuesta-unidad-1.html"><a href="propuesta-unidad-1.html"><i class="fa fa-check"></i><b>1</b> Propuesta (Unidad 1)</a></li>
+<li class="chapter" data-level="2" data-path="datos.html"><a href="datos.html"><i class="fa fa-check"></i><b>2</b> Los datos</a></li>
+<li class="chapter" data-level="3" data-path="promedio-movil.html"><a href="promedio-movil.html"><i class="fa fa-check"></i><b>3</b> Promedio móvil</a></li>
+<li class="chapter" data-level="4" data-path="rezagos.html"><a href="rezagos.html"><i class="fa fa-check"></i><b>4</b> Rezagos</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="rezagos.html"><a href="rezagos.html#gr%C3%A1fico-de-rezagos"><i class="fa fa-check"></i><b>4.1</b> Gráfico de rezagos</a></li>
+<li class="chapter" data-level="4.2" data-path="rezagos.html"><a href="rezagos.html#autocorrelaci%C3%B3n"><i class="fa fa-check"></i><b>4.2</b> Autocorrelación</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="estacionalidad.html"><a href="estacionalidad.html"><i class="fa fa-check"></i><b>5</b> Estacionalidad</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="estacionalidad.html"><a href="estacionalidad.html#gr%C3%A1fico-estacional"><i class="fa fa-check"></i><b>5.1</b> Gráfico estacional</a></li>
+<li class="chapter" data-level="5.2" data-path="estacionalidad.html"><a href="estacionalidad.html#subseries-por-mes"><i class="fa fa-check"></i><b>5.2</b> Subseries por mes</a></li>
+<li class="chapter" data-level="5.3" data-path="estacionalidad.html"><a href="estacionalidad.html#descomposici%C3%B3n"><i class="fa fa-check"></i><b>5.3</b> Descomposición</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="transformacion.html"><a href="transformacion.html"><i class="fa fa-check"></i><b>6</b> Transformación de la serie</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="transformacion.html"><a href="transformacion.html#hace-falta-transformar"><i class="fa fa-check"></i><b>6.1</b> ¿Hace falta transformar?</a></li>
+<li class="chapter" data-level="6.2" data-path="transformacion.html"><a href="transformacion.html#por-qu%C3%A9-logaritmo-y-no-otra-transformaci%C3%B3n"><i class="fa fa-check"></i><b>6.2</b> ¿Por qué logaritmo y no otra transformación?</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="descomposicion.html"><a href="descomposicion.html"><i class="fa fa-check"></i><b>7</b> Descomposición</a></li>
+<li class="chapter" data-level="8" data-path="estacionariedad.html"><a href="estacionariedad.html"><i class="fa fa-check"></i><b>8</b> Estacionariedad y diferenciación</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="estacionariedad.html"><a href="estacionariedad.html#c%C3%B3mo-se-comprueba"><i class="fa fa-check"></i><b>8.1</b> Cómo se comprueba</a></li>
+<li class="chapter" data-level="8.2" data-path="estacionariedad.html"><a href="estacionariedad.html#paso-1-la-serie-en-logaritmos"><i class="fa fa-check"></i><b>8.2</b> Paso 1: la serie en logaritmos</a></li>
+<li class="chapter" data-level="8.3" data-path="estacionariedad.html"><a href="estacionariedad.html#paso-2-diferencia-estacional"><i class="fa fa-check"></i><b>8.3</b> Paso 2: diferencia estacional</a></li>
+<li class="chapter" data-level="8.4" data-path="estacionariedad.html"><a href="estacionariedad.html#paso-3-diferencia-regular"><i class="fa fa-check"></i><b>8.4</b> Paso 3: diferencia regular</a></li>
+<li class="chapter" data-level="8.5" data-path="estacionariedad.html"><a href="estacionariedad.html#resumen-del-procedimiento"><i class="fa fa-check"></i><b>8.5</b> Resumen del procedimiento</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="suavizamiento.html"><a href="suavizamiento.html"><i class="fa fa-check"></i><b>9</b> Suavizamiento exponencial y Holt-Winters</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="suavizamiento.html"><a href="suavizamiento.html#procedimiento"><i class="fa fa-check"></i><b>9.1</b> Procedimiento</a></li>
+<li class="chapter" data-level="9.2" data-path="suavizamiento.html"><a href="suavizamiento.html#entrenamiento-y-prueba"><i class="fa fa-check"></i><b>9.2</b> Entrenamiento y prueba</a></li>
+<li class="chapter" data-level="9.3" data-path="suavizamiento.html"><a href="suavizamiento.html#modelos"><i class="fa fa-check"></i><b>9.3</b> Modelos</a></li>
+<li class="chapter" data-level="9.4" data-path="suavizamiento.html"><a href="suavizamiento.html#comparaci%C3%B3n"><i class="fa fa-check"></i><b>9.4</b> Comparación</a></li>
+<li class="chapter" data-level="9.5" data-path="suavizamiento.html"><a href="suavizamiento.html#modelo-elegido"><i class="fa fa-check"></i><b>9.5</b> Modelo elegido</a></li>
+<li class="chapter" data-level="9.6" data-path="suavizamiento.html"><a href="suavizamiento.html#pron%C3%B3stico"><i class="fa fa-check"></i><b>9.6</b> Pronóstico</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="arima.html"><a href="arima.html"><i class="fa fa-check"></i><b>10</b> Modelos ARIMA y SARIMA</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="arima.html"><a href="arima.html#procedimiento-1"><i class="fa fa-check"></i><b>10.1</b> Procedimiento</a></li>
+<li class="chapter" data-level="10.2" data-path="arima.html"><a href="arima.html#modelos-1"><i class="fa fa-check"></i><b>10.2</b> Modelos</a></li>
+<li class="chapter" data-level="10.3" data-path="arima.html"><a href="arima.html#revisi%C3%B3n-de-los-residuos"><i class="fa fa-check"></i><b>10.3</b> Revisión de los residuos</a></li>
+<li class="chapter" data-level="10.4" data-path="arima.html"><a href="arima.html#comparaci%C3%B3n-con-holt-winters"><i class="fa fa-check"></i><b>10.4</b> Comparación con Holt-Winters</a></li>
+<li class="chapter" data-level="10.5" data-path="arima.html"><a href="arima.html#pron%C3%B3stico-1"><i class="fa fa-check"></i><b>10.5</b> Pronóstico</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="redes.html"><a href="redes.html"><i class="fa fa-check"></i><b>11</b> Redes neuronales Elman y Jordan</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="redes.html"><a href="redes.html#c%C3%B3mo-funcionan"><i class="fa fa-check"></i><b>11.1</b> Cómo funcionan</a></li>
+<li class="chapter" data-level="11.2" data-path="redes.html"><a href="redes.html#procedimiento-2"><i class="fa fa-check"></i><b>11.2</b> Procedimiento</a></li>
+<li class="chapter" data-level="11.3" data-path="redes.html"><a href="redes.html#preparaci%C3%B3n-de-los-datos"><i class="fa fa-check"></i><b>11.3</b> Preparación de los datos</a></li>
+<li class="chapter" data-level="11.4" data-path="redes.html"><a href="redes.html#varias-redes-en-lugar-de-una"><i class="fa fa-check"></i><b>11.4</b> Varias redes en lugar de una</a></li>
+<li class="chapter" data-level="11.5" data-path="redes.html"><a href="redes.html#comparaci%C3%B3n-con-los-dem%C3%A1s-modelos"><i class="fa fa-check"></i><b>11.5</b> Comparación con los demás modelos</a></li>
+<li class="chapter" data-level="11.6" data-path="redes.html"><a href="redes.html#pron%C3%B3stico-2"><i class="fa fa-check"></i><b>11.6</b> Pronóstico</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="conclusiones.html"><a href="conclusiones.html"><i class="fa fa-check"></i><b>12</b> Conclusiones</a></li>
+<li class="chapter" data-level="" data-path="fuentes.html"><a href="fuentes.html"><i class="fa fa-check"></i>Fuentes</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Pronóstico de ventas reales del comercio minorista en Colombia</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="redes" class="section level1 hasAnchor" number="11">
+<h1><span class="header-section-number">Capítulo 11</span> Redes neuronales Elman y Jordan<a href="redes.html#redes" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Este capítulo corresponde al Avance 7. Los modelos anteriores suponen una forma fija para la serie: Holt-Winters la arma con nivel, tendencia y estacionalidad, y ARIMA con una combinación lineal de meses y errores pasados. Una <strong>red neuronal</strong> no parte de una forma fija: aprende la relación entre los meses anteriores y el mes siguiente a partir de los datos, y esa relación puede no ser lineal.</p>
+<div id="cómo-funcionan" class="section level2 hasAnchor" number="11.1">
+<h2><span class="header-section-number">11.1</span> Cómo funcionan<a href="redes.html#c%C3%B3mo-funcionan" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Una red neuronal tiene tres partes:</p>
+<ul>
+<li><strong>Entradas:</strong> los datos con los que se pronostica. Aquí son los 12 meses anteriores, porque en el capítulo <a href="rezagos.html#rezagos">4</a> se vio que el mes más relacionado con el actual es el del año anterior (rezago 12).</li>
+<li><strong>Capa oculta:</strong> un grupo de neuronas que combinan las entradas. Cada neurona aprende a reconocer un patrón distinto.</li>
+<li><strong>Salida:</strong> el pronóstico del mes siguiente.</li>
+</ul>
+<p>Las redes <strong>Elman</strong> y <strong>Jordan</strong> son redes <em>recurrentes</em>: además de las entradas, tienen una pequeña memoria llamada capa de contexto. La diferencia entre las dos está en qué guardan en esa memoria:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Red</th>
+<th align="left">Qué guarda en la capa de contexto</th>
+<th align="left">Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Elman</td>
+<td align="left">El estado de la capa oculta en el paso anterior</td>
+<td align="left">Recuerda los patrones que vio en el mes anterior</td>
+</tr>
+<tr class="even">
+<td align="left">Jordan</td>
+<td align="left">La salida del paso anterior, es decir, su último pronóstico</td>
+<td align="left">Recuerda lo que pronosticó en el mes anterior</td>
+</tr>
+</tbody>
+</table>
+<p>Gracias a esa memoria, las dos redes pueden captar dependencias en el tiempo que una red común no vería. Se ajustan con la librería <code>RSNNS</code>.</p>
+</div>
+<div id="procedimiento-2" class="section level2 hasAnchor" number="11.2">
+<h2><span class="header-section-number">11.2</span> Procedimiento<a href="redes.html#procedimiento-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Se usa el mismo periodo de entrenamiento y de prueba de los capítulos <a href="suavizamiento.html#suavizamiento">9</a> y <a href="arima.html#arima">10</a>:</p>
+<ol style="list-style-type: decimal">
+<li>Preparar los datos: logaritmo, normalización y matriz de rezagos.</li>
+<li>Entrenar cada red con el periodo de entrenamiento.</li>
+<li>Pronosticar los 12 meses de prueba y comparar con los demás modelos.</li>
+<li>Entrenar con toda la serie y pronosticar los siguientes 12 meses.</li>
+</ol>
+</div>
+<div id="preparación-de-los-datos" class="section level2 hasAnchor" number="11.3">
+<h2><span class="header-section-number">11.3</span> Preparación de los datos<a href="redes.html#preparaci%C3%B3n-de-los-datos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Hay tres pasos antes de entrenar:</p>
+<ul>
+<li><strong>Logaritmo:</strong> por la misma razón del capítulo <a href="transformacion.html#transformacion">6</a>, para que la variabilidad no crezca con el nivel.</li>
+<li><strong>Normalización entre 0 y 1:</strong> las neuronas trabajan mejor con valores pequeños y en una misma escala. Se resta el mínimo y se divide por el rango.</li>
+<li><strong>Matriz de rezagos:</strong> la función <code>embed()</code> arma una tabla donde cada fila tiene un mes y sus 12 meses anteriores. La primera columna es lo que la red debe aprender a pronosticar y las otras 12 son las entradas.</li>
+</ul>
+<p>El pronóstico es <strong>recursivo</strong>: la red pronostica el primer mes, ese valor pasa a ser una entrada para pronosticar el segundo, y así hasta completar los 12 meses. Es la misma situación de los otros modelos, que tampoco conocen los datos reales del periodo de prueba.</p>
+<p>Todo esto se reúne en una función, para usar la misma preparación con las dos redes:</p>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="redes.html#cb51-1" tabindex="-1"></a><span class="fu">library</span>(RSNNS)</span>
+<span id="cb51-2"><a href="redes.html#cb51-2" tabindex="-1"></a></span>
+<span id="cb51-3"><a href="redes.html#cb51-3" tabindex="-1"></a>red <span class="ot">&lt;-</span> <span class="cf">function</span>(modelo, serie, <span class="at">h =</span> <span class="dv">12</span>, <span class="at">semilla =</span> <span class="dv">1</span>) {</span>
+<span id="cb51-4"><a href="redes.html#cb51-4" tabindex="-1"></a>  z <span class="ot">&lt;-</span> <span class="fu">log</span>(serie)</span>
+<span id="cb51-5"><a href="redes.html#cb51-5" tabindex="-1"></a>  minimo <span class="ot">&lt;-</span> <span class="fu">min</span>(z); maximo <span class="ot">&lt;-</span> <span class="fu">max</span>(z)</span>
+<span id="cb51-6"><a href="redes.html#cb51-6" tabindex="-1"></a>  z <span class="ot">&lt;-</span> (z <span class="sc">-</span> minimo) <span class="sc">/</span> (maximo <span class="sc">-</span> minimo)        <span class="co"># normalizar entre 0 y 1</span></span>
+<span id="cb51-7"><a href="redes.html#cb51-7" tabindex="-1"></a>  datos <span class="ot">&lt;-</span> <span class="fu">embed</span>(<span class="fu">as.numeric</span>(z), <span class="dv">13</span>)            <span class="co"># columna 1: mes actual; columnas 2 a 13: los 12 meses anteriores</span></span>
+<span id="cb51-8"><a href="redes.html#cb51-8" tabindex="-1"></a>  <span class="fu">set.seed</span>(semilla)</span>
+<span id="cb51-9"><a href="redes.html#cb51-9" tabindex="-1"></a>  ajuste <span class="ot">&lt;-</span> <span class="fu">modelo</span>(datos[, <span class="sc">-</span><span class="dv">1</span>], datos[, <span class="dv">1</span>], <span class="at">size =</span> <span class="dv">10</span>, <span class="at">learnFuncParams =</span> <span class="fl">0.1</span>, <span class="at">maxit =</span> <span class="dv">5000</span>)</span>
+<span id="cb51-10"><a href="redes.html#cb51-10" tabindex="-1"></a>  historia <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(z)</span>
+<span id="cb51-11"><a href="redes.html#cb51-11" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>h) {                             <span class="co"># pronóstico recursivo, un mes a la vez</span></span>
+<span id="cb51-12"><a href="redes.html#cb51-12" tabindex="-1"></a>    entrada <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rev</span>(<span class="fu">tail</span>(historia, <span class="dv">12</span>)), <span class="at">nrow =</span> <span class="dv">1</span>)</span>
+<span id="cb51-13"><a href="redes.html#cb51-13" tabindex="-1"></a>    historia <span class="ot">&lt;-</span> <span class="fu">c</span>(historia, <span class="fu">predict</span>(ajuste, entrada))</span>
+<span id="cb51-14"><a href="redes.html#cb51-14" tabindex="-1"></a>  }</span>
+<span id="cb51-15"><a href="redes.html#cb51-15" tabindex="-1"></a>  <span class="fu">exp</span>(<span class="fu">tail</span>(historia, h) <span class="sc">*</span> (maximo <span class="sc">-</span> minimo) <span class="sc">+</span> minimo)   <span class="co"># volver a la escala del índice</span></span>
+<span id="cb51-16"><a href="redes.html#cb51-16" tabindex="-1"></a>}</span></code></pre></div>
+<p>Cada red tiene 10 neuronas en la capa oculta (<code>size</code>) y se entrena durante 5000 iteraciones (<code>maxit</code>), con una tasa de aprendizaje de 0,1. Se probaron también 5 neuronas y 1000 iteraciones; esta configuración fue la de menor error para las dos redes.</p>
+</div>
+<div id="varias-redes-en-lugar-de-una" class="section level2 hasAnchor" number="11.4">
+<h2><span class="header-section-number">11.4</span> Varias redes en lugar de una<a href="redes.html#varias-redes-en-lugar-de-una" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Una red arranca con pesos al azar, así que dos entrenamientos con los mismos datos pueden dar pronósticos distintos. Al probar, el MAPE de una sola red cambiaba entre 2 % y 7 % según la semilla. Para no depender de la suerte, se entrenan <strong>10 redes de cada tipo</strong> con semillas distintas y se promedian sus pronósticos:</p>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="redes.html#cb52-1" tabindex="-1"></a>pronostico_red <span class="ot">&lt;-</span> <span class="cf">function</span>(modelo, serie, <span class="at">h =</span> <span class="dv">12</span>) {</span>
+<span id="cb52-2"><a href="redes.html#cb52-2" tabindex="-1"></a>  todas <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="cf">function</span>(s) <span class="fu">red</span>(modelo, serie, h, s))</span>
+<span id="cb52-3"><a href="redes.html#cb52-3" tabindex="-1"></a>  <span class="fu">ts</span>(<span class="fu">rowMeans</span>(todas), <span class="at">start =</span> <span class="fu">tsp</span>(serie)[<span class="dv">2</span>] <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">12</span>, <span class="at">frequency =</span> <span class="dv">12</span>)</span>
+<span id="cb52-4"><a href="redes.html#cb52-4" tabindex="-1"></a>}</span>
+<span id="cb52-5"><a href="redes.html#cb52-5" tabindex="-1"></a></span>
+<span id="cb52-6"><a href="redes.html#cb52-6" tabindex="-1"></a>elman_prueba  <span class="ot">&lt;-</span> <span class="fu">pronostico_red</span>(elman, train)</span>
+<span id="cb52-7"><a href="redes.html#cb52-7" tabindex="-1"></a>jordan_prueba <span class="ot">&lt;-</span> <span class="fu">pronostico_red</span>(jordan, train)</span></code></pre></div>
+</div>
+<div id="comparación-con-los-demás-modelos" class="section level2 hasAnchor" number="11.5">
+<h2><span class="header-section-number">11.5</span> Comparación con los demás modelos<a href="redes.html#comparaci%C3%B3n-con-los-dem%C3%A1s-modelos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="redes.html#cb53-1" tabindex="-1"></a>redes <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="st">&quot;Red Elman&quot;</span> <span class="ot">=</span> elman_prueba, <span class="st">&quot;Red Jordan&quot;</span> <span class="ot">=</span> jordan_prueba)</span>
+<span id="cb53-2"><a href="redes.html#cb53-2" tabindex="-1"></a>errores_redes <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(redes, <span class="cf">function</span>(f) <span class="fu">accuracy</span>(f, test)[<span class="st">&quot;Test set&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;RMSE&quot;</span>, <span class="st">&quot;MAPE&quot;</span>)]))</span>
+<span id="cb53-3"><a href="redes.html#cb53-3" tabindex="-1"></a>todos <span class="ot">&lt;-</span> <span class="fu">rbind</span>(errores, errores_redes)</span>
+<span id="cb53-4"><a href="redes.html#cb53-4" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(todos[<span class="fu">order</span>(todos[, <span class="st">&quot;MAPE&quot;</span>]), ], <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb53-5"><a href="redes.html#cb53-5" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">&quot;Error de todos los modelos en el periodo de prueba, de menor a mayor MAPE.&quot;</span>)</span></code></pre></div>
+<table>
+<caption><span id="tab:red-errores">Tabla 11.1: </span>Error de todos los modelos en el periodo de prueba, de menor a mayor MAPE.</caption>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="right">RMSE</th>
+<th align="right">MAPE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">ARIMA(0,1,2)(1,1,0)</td>
+<td align="right">3.12</td>
+<td align="right">1.81</td>
+</tr>
+<tr class="even">
+<td align="left">Holt-Winters sobre log</td>
+<td align="right">4.64</td>
+<td align="right">2.45</td>
+</tr>
+<tr class="odd">
+<td align="left">Red Elman</td>
+<td align="right">4.45</td>
+<td align="right">2.50</td>
+</tr>
+<tr class="even">
+<td align="left">Red Jordan</td>
+<td align="right">4.83</td>
+<td align="right">2.55</td>
+</tr>
+<tr class="odd">
+<td align="left">Aerolínea (0,1,1)(0,1,1)</td>
+<td align="right">5.03</td>
+<td align="right">2.68</td>
+</tr>
+<tr class="even">
+<td align="left">Ingenuo estacional</td>
+<td align="right">12.14</td>
+<td align="right">8.72</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="redes.html#cb54-1" tabindex="-1"></a><span class="fu">autoplot</span>(<span class="fu">window</span>(y, <span class="at">start =</span> <span class="dv">2022</span>), <span class="at">series =</span> <span class="st">&quot;Real&quot;</span>) <span class="sc">+</span></span>
+<span id="cb54-2"><a href="redes.html#cb54-2" tabindex="-1"></a>  <span class="fu">autolayer</span>(elman_prueba, <span class="at">series =</span> <span class="st">&quot;Elman&quot;</span>) <span class="sc">+</span></span>
+<span id="cb54-3"><a href="redes.html#cb54-3" tabindex="-1"></a>  <span class="fu">autolayer</span>(jordan_prueba, <span class="at">series =</span> <span class="st">&quot;Jordan&quot;</span>) <span class="sc">+</span></span>
+<span id="cb54-4"><a href="redes.html#cb54-4" tabindex="-1"></a>  <span class="fu">autolayer</span>(modelos[[<span class="st">&quot;ARIMA(0,1,2)(1,1,0)&quot;</span>]]<span class="sc">$</span>mean, <span class="at">series =</span> <span class="st">&quot;ARIMA&quot;</span>) <span class="sc">+</span></span>
+<span id="cb54-5"><a href="redes.html#cb54-5" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Real =</span> <span class="st">&quot;black&quot;</span>, <span class="at">Elman =</span> <span class="st">&quot;purple&quot;</span>, <span class="at">Jordan =</span> <span class="st">&quot;orange&quot;</span>, <span class="at">ARIMA =</span> <span class="st">&quot;darkgreen&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb54-6"><a href="redes.html#cb54-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Año&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Índice&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;&quot;</span>)</span></code></pre></div>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:red-grafico"></span>
+<img src="pronostico-ventas-minoristas_files/figure-html/red-grafico-1.png" alt="Pronósticos de las redes Elman y Jordan y del ARIMA en el periodo de prueba." width="768" />
+<p class="caption">
+Figura 11.1: Pronósticos de las redes Elman y Jordan y del ARIMA en el periodo de prueba.
+</p>
+</div>
+<p>Las dos redes funcionan bien: la <strong>Elman</strong> tiene un MAPE de 2,50 % y la <strong>Jordan</strong> de 2,55 %. Quedan casi igual que Holt-Winters (2,45 %) y muy lejos del ingenuo estacional (8,72 %), así que aprendieron el patrón de la serie. Sin embargo, no superan al <strong>ARIMA</strong>, que sigue siendo el mejor con 1,81 %.</p>
+<p>En la Figura <a href="redes.html#fig:red-grafico">11.1</a> se ve cómo falla cada una:</p>
+<ul>
+<li><strong>Elman</strong> acierta el pico de diciembre de 2025, pero se pasa en enero y febrero de 2026 y al final del periodo.</li>
+<li><strong>Jordan</strong> sigue bien los primeros meses, pero se queda corta en abril y mayo de 2026, como le pasó a Holt-Winters.</li>
+</ul>
+<p>Hay una razón para que las redes no ganen aquí: necesitan muchos datos para aprender, y esta serie tiene solo 164 meses, de los cuales los de la pandemia son atípicos. Con pocos datos, un modelo más simple como el ARIMA suele ser más estable.</p>
+</div>
+<div id="pronóstico-2" class="section level2 hasAnchor" number="11.6">
+<h2><span class="header-section-number">11.6</span> Pronóstico<a href="redes.html#pron%C3%B3stico-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Se entrenan de nuevo las dos redes, ahora con toda la serie, y se pronostican los siguientes 12 meses. Para comparar, se incluye el pronóstico del ARIMA del capítulo <a href="arima.html#arima">10</a>:</p>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="redes.html#cb55-1" tabindex="-1"></a>elman_final  <span class="ot">&lt;-</span> <span class="fu">pronostico_red</span>(elman, y)</span>
+<span id="cb55-2"><a href="redes.html#cb55-2" tabindex="-1"></a>jordan_final <span class="ot">&lt;-</span> <span class="fu">pronostico_red</span>(jordan, y)</span></code></pre></div>
+<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="redes.html#cb56-1" tabindex="-1"></a><span class="fu">autoplot</span>(<span class="fu">window</span>(y, <span class="at">start =</span> <span class="dv">2022</span>), <span class="at">series =</span> <span class="st">&quot;Real&quot;</span>) <span class="sc">+</span></span>
+<span id="cb56-2"><a href="redes.html#cb56-2" tabindex="-1"></a>  <span class="fu">autolayer</span>(elman_final, <span class="at">series =</span> <span class="st">&quot;Elman&quot;</span>) <span class="sc">+</span></span>
+<span id="cb56-3"><a href="redes.html#cb56-3" tabindex="-1"></a>  <span class="fu">autolayer</span>(jordan_final, <span class="at">series =</span> <span class="st">&quot;Jordan&quot;</span>) <span class="sc">+</span></span>
+<span id="cb56-4"><a href="redes.html#cb56-4" tabindex="-1"></a>  <span class="fu">autolayer</span>(pron_arima<span class="sc">$</span>mean, <span class="at">series =</span> <span class="st">&quot;ARIMA&quot;</span>) <span class="sc">+</span></span>
+<span id="cb56-5"><a href="redes.html#cb56-5" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Real =</span> <span class="st">&quot;black&quot;</span>, <span class="at">Elman =</span> <span class="st">&quot;purple&quot;</span>, <span class="at">Jordan =</span> <span class="st">&quot;orange&quot;</span>, <span class="at">ARIMA =</span> <span class="st">&quot;darkgreen&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb56-6"><a href="redes.html#cb56-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Año&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Índice&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;&quot;</span>)</span></code></pre></div>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:red-pronostico"></span>
+<img src="pronostico-ventas-minoristas_files/figure-html/red-pronostico-1.png" alt="Pronóstico de septiembre de 2026 a agosto de 2027 con las redes Elman y Jordan y con el ARIMA." width="768" />
+<p class="caption">
+Figura 11.2: Pronóstico de septiembre de 2026 a agosto de 2027 con las redes Elman y Jordan y con el ARIMA.
+</p>
+</div>
+<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="redes.html#cb57-1" tabindex="-1"></a>tabla_redes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Mes =</span> <span class="fu">rownames</span>(<span class="fu">as.data.frame</span>(pron_arima)),</span>
+<span id="cb57-2"><a href="redes.html#cb57-2" tabindex="-1"></a>                          <span class="at">Elman =</span> <span class="fu">as.numeric</span>(elman_final), <span class="at">Jordan =</span> <span class="fu">as.numeric</span>(jordan_final),</span>
+<span id="cb57-3"><a href="redes.html#cb57-3" tabindex="-1"></a>                          <span class="at">ARIMA =</span> <span class="fu">as.numeric</span>(pron_arima<span class="sc">$</span>mean))</span>
+<span id="cb57-4"><a href="redes.html#cb57-4" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tabla_redes, <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb57-5"><a href="redes.html#cb57-5" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">&quot;Pronóstico del índice de ventas reales con las redes neuronales y con ARIMA (2019 = 100).&quot;</span>)</span></code></pre></div>
+<table>
+<caption><span id="tab:red-tabla">Tabla 11.2: </span>Pronóstico del índice de ventas reales con las redes neuronales y con ARIMA (2019 = 100).</caption>
+<thead>
+<tr class="header">
+<th align="left">Mes</th>
+<th align="right">Elman</th>
+<th align="right">Jordan</th>
+<th align="right">ARIMA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Sep 2026</td>
+<td align="right">135.4</td>
+<td align="right">136.3</td>
+<td align="right">134.7</td>
+</tr>
+<tr class="even">
+<td align="left">Oct 2026</td>
+<td align="right">137.1</td>
+<td align="right">137.7</td>
+<td align="right">140.2</td>
+</tr>
+<tr class="odd">
+<td align="left">Nov 2026</td>
+<td align="right">146.1</td>
+<td align="right">144.7</td>
+<td align="right">151.1</td>
+</tr>
+<tr class="even">
+<td align="left">Dec 2026</td>
+<td align="right">172.6</td>
+<td align="right">173.5</td>
+<td align="right">182.3</td>
+</tr>
+<tr class="odd">
+<td align="left">Jan 2027</td>
+<td align="right">138.3</td>
+<td align="right">140.9</td>
+<td align="right">139.5</td>
+</tr>
+<tr class="even">
+<td align="left">Feb 2027</td>
+<td align="right">135.6</td>
+<td align="right">134.6</td>
+<td align="right">133.5</td>
+</tr>
+<tr class="odd">
+<td align="left">Mar 2027</td>
+<td align="right">142.8</td>
+<td align="right">141.2</td>
+<td align="right">146.4</td>
+</tr>
+<tr class="even">
+<td align="left">Apr 2027</td>
+<td align="right">135.8</td>
+<td align="right">132.6</td>
+<td align="right">140.4</td>
+</tr>
+<tr class="odd">
+<td align="left">May 2027</td>
+<td align="right">144.8</td>
+<td align="right">143.3</td>
+<td align="right">150.5</td>
+</tr>
+<tr class="even">
+<td align="left">Jun 2027</td>
+<td align="right">139.0</td>
+<td align="right">142.2</td>
+<td align="right">145.2</td>
+</tr>
+<tr class="odd">
+<td align="left">Jul 2027</td>
+<td align="right">142.2</td>
+<td align="right">144.4</td>
+<td align="right">152.1</td>
+</tr>
+<tr class="even">
+<td align="left">Aug 2027</td>
+<td align="right">143.4</td>
+<td align="right">145.4</td>
+<td align="right">152.0</td>
+</tr>
+</tbody>
+</table>
+<p>Las dos redes proyectan el mismo patrón de los otros modelos: un pico en diciembre de 2026 y crecimiento hacia 2027. Pero son más prudentes que el ARIMA. El pico de diciembre queda cerca de 173, frente a 182 del ARIMA, y en agosto de 2027 el crecimiento frente a agosto de 2026 es de 3,6 % con Elman y de 5,0 % con Jordan, frente a casi 10 % con ARIMA.</p>
+<p>Esa prudencia tiene una explicación: las redes aprenden dentro del rango de valores que vieron en el entrenamiento y les cuesta pronosticar valores muy por encima del máximo histórico. Por eso tienden a frenar el crecimiento. Además, a diferencia de ARIMA y Holt-Winters, estas redes no entregan intervalos de confianza, solo un valor puntual.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="arima.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="conclusiones.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": null,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

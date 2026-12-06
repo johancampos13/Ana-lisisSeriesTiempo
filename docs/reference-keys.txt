@@ -20,6 +20,10 @@ tab:arima-errores
 fig:arima-prueba
 fig:arima-pronostico
 tab:arima-tabla
+tab:red-errores
+fig:red-grafico
+fig:red-pronostico
+tab:red-tabla
 propuesta-unidad-1
 datos
 promedio-movil
@@ -53,4 +57,11 @@ modelos-1
 revisión-de-los-residuos
 comparación-con-holt-winters
 pronóstico-1
+redes
+cómo-funcionan
+procedimiento-2
+preparación-de-los-datos
+varias-redes-en-lugar-de-una
+comparación-con-los-demás-modelos
+pronóstico-2
 conclusiones

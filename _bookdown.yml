@@ -13,8 +13,9 @@ rmd_files:
   - 08-estacionariedad.Rmd
   - 09-suavizamiento.Rmd
   - 10-arima.Rmd
-  - 11-conclusiones.Rmd
-  - 12-fuentes.Rmd
+  - 11-redes-neuronales.Rmd
+  - 12-conclusiones.Rmd
+  - 13-fuentes.Rmd
 language:
   label:
     fig: "Figura "

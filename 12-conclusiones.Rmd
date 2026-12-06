@@ -24,3 +24,9 @@
 - Es el mejor modelo hasta ahora: su MAPE en la prueba es 1,81 %, frente a 2,45 % de Holt-Winters. Acierta casi exacto el pico de diciembre de 2025.
 - Sus residuos se comportan como ruido desde 2022. Los meses de la pandemia dejan errores grandes, por eso sus intervalos de confianza deben leerse con cuidado.
 - Proyecta un pico de cerca de 182 en diciembre de 2026 y un crecimiento cercano al 10 % hasta agosto de 2027, más que Holt-Winters.
+
+**Avance 7 (redes neuronales Elman y Jordan)**
+
+- Con los 12 meses anteriores como entradas y el promedio de 10 redes de cada tipo, la red Elman tuvo un MAPE de 2,50 % y la Jordan de 2,55 % en la prueba. Quedan al nivel de Holt-Winters, pero no superan al ARIMA.
+- Con una serie de 164 meses y los datos atípicos de la pandemia, el ARIMA sigue siendo el modelo más preciso y el que se recomienda para pronosticar este índice.
+- Las redes proyectan un crecimiento más moderado que el ARIMA (entre 3,6 % y 5,0 % hasta agosto de 2027) y no entregan intervalos de confianza.

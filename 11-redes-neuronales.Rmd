@@ -1,0 +1,134 @@
+# Redes neuronales Elman y Jordan {#redes}
+
+Este capítulo corresponde al Avance 7. Los modelos anteriores suponen una forma fija para la serie: Holt-Winters la arma con nivel, tendencia y estacionalidad, y ARIMA con una combinación lineal de meses y errores pasados. Una **red neuronal** no parte de una forma fija: aprende la relación entre los meses anteriores y el mes siguiente a partir de los datos, y esa relación puede no ser lineal.
+
+## Cómo funcionan
+
+Una red neuronal tiene tres partes:
+
+- **Entradas:** los datos con los que se pronostica. Aquí son los 12 meses anteriores, porque en el capítulo \@ref(rezagos) se vio que el mes más relacionado con el actual es el del año anterior (rezago 12).
+- **Capa oculta:** un grupo de neuronas que combinan las entradas. Cada neurona aprende a reconocer un patrón distinto.
+- **Salida:** el pronóstico del mes siguiente.
+
+Las redes **Elman** y **Jordan** son redes *recurrentes*: además de las entradas, tienen una pequeña memoria llamada capa de contexto. La diferencia entre las dos está en qué guardan en esa memoria:
+
+| Red | Qué guarda en la capa de contexto | Idea |
+|:--|:--|:--|
+| Elman | El estado de la capa oculta en el paso anterior | Recuerda los patrones que vio en el mes anterior |
+| Jordan | La salida del paso anterior, es decir, su último pronóstico | Recuerda lo que pronosticó en el mes anterior |
+
+Gracias a esa memoria, las dos redes pueden captar dependencias en el tiempo que una red común no vería. Se ajustan con la librería `RSNNS`.
+
+## Procedimiento
+
+Se usa el mismo periodo de entrenamiento y de prueba de los capítulos \@ref(suavizamiento) y \@ref(arima):
+
+1. Preparar los datos: logaritmo, normalización y matriz de rezagos.
+2. Entrenar cada red con el periodo de entrenamiento.
+3. Pronosticar los 12 meses de prueba y comparar con los demás modelos.
+4. Entrenar con toda la serie y pronosticar los siguientes 12 meses.
+
+## Preparación de los datos
+
+Hay tres pasos antes de entrenar:
+
+- **Logaritmo:** por la misma razón del capítulo \@ref(transformacion), para que la variabilidad no crezca con el nivel.
+- **Normalización entre 0 y 1:** las neuronas trabajan mejor con valores pequeños y en una misma escala. Se resta el mínimo y se divide por el rango.
+- **Matriz de rezagos:** la función `embed()` arma una tabla donde cada fila tiene un mes y sus 12 meses anteriores. La primera columna es lo que la red debe aprender a pronosticar y las otras 12 son las entradas.
+
+El pronóstico es **recursivo**: la red pronostica el primer mes, ese valor pasa a ser una entrada para pronosticar el segundo, y así hasta completar los 12 meses. Es la misma situación de los otros modelos, que tampoco conocen los datos reales del periodo de prueba.
+
+Todo esto se reúne en una función, para usar la misma preparación con las dos redes:
+
+```{r red-funcion}
+library(RSNNS)
+
+red <- function(modelo, serie, h = 12, semilla = 1) {
+  z <- log(serie)
+  minimo <- min(z); maximo <- max(z)
+  z <- (z - minimo) / (maximo - minimo)        # normalizar entre 0 y 1
+  datos <- embed(as.numeric(z), 13)            # columna 1: mes actual; columnas 2 a 13: los 12 meses anteriores
+  set.seed(semilla)
+  ajuste <- modelo(datos[, -1], datos[, 1], size = 10, learnFuncParams = 0.1, maxit = 5000)
+  historia <- as.numeric(z)
+  for (i in 1:h) {                             # pronóstico recursivo, un mes a la vez
+    entrada <- matrix(rev(tail(historia, 12)), nrow = 1)
+    historia <- c(historia, predict(ajuste, entrada))
+  }
+  exp(tail(historia, h) * (maximo - minimo) + minimo)   # volver a la escala del índice
+}
+```
+
+Cada red tiene 10 neuronas en la capa oculta (`size`) y se entrena durante 5000 iteraciones (`maxit`), con una tasa de aprendizaje de 0,1. Se probaron también 5 neuronas y 1000 iteraciones; esta configuración fue la de menor error para las dos redes.
+
+## Varias redes en lugar de una
+
+Una red arranca con pesos al azar, así que dos entrenamientos con los mismos datos pueden dar pronósticos distintos. Al probar, el MAPE de una sola red cambiaba entre 2 % y 7 % según la semilla. Para no depender de la suerte, se entrenan **10 redes de cada tipo** con semillas distintas y se promedian sus pronósticos:
+
+```{r red-prueba}
+pronostico_red <- function(modelo, serie, h = 12) {
+  todas <- sapply(1:10, function(s) red(modelo, serie, h, s))
+  ts(rowMeans(todas), start = tsp(serie)[2] + 1/12, frequency = 12)
+}
+
+elman_prueba  <- pronostico_red(elman, train)
+jordan_prueba <- pronostico_red(jordan, train)
+```
+
+## Comparación con los demás modelos
+
+```{r red-errores}
+redes <- list("Red Elman" = elman_prueba, "Red Jordan" = jordan_prueba)
+errores_redes <- t(sapply(redes, function(f) accuracy(f, test)["Test set", c("RMSE", "MAPE")]))
+todos <- rbind(errores, errores_redes)
+knitr::kable(todos[order(todos[, "MAPE"]), ], digits = 2,
+             caption = "Error de todos los modelos en el periodo de prueba, de menor a mayor MAPE.")
+```
+
+```{r red-grafico, fig.cap="Pronósticos de las redes Elman y Jordan y del ARIMA en el periodo de prueba."}
+autoplot(window(y, start = 2022), series = "Real") +
+  autolayer(elman_prueba, series = "Elman") +
+  autolayer(jordan_prueba, series = "Jordan") +
+  autolayer(modelos[["ARIMA(0,1,2)(1,1,0)"]]$mean, series = "ARIMA") +
+  scale_colour_manual(values = c(Real = "black", Elman = "purple", Jordan = "orange", ARIMA = "darkgreen")) +
+  labs(x = "Año", y = "Índice", colour = "")
+```
+
+Las dos redes funcionan bien: la **Elman** tiene un MAPE de 2,50 % y la **Jordan** de 2,55 %. Quedan casi igual que Holt-Winters (2,45 %) y muy lejos del ingenuo estacional (8,72 %), así que aprendieron el patrón de la serie. Sin embargo, no superan al **ARIMA**, que sigue siendo el mejor con 1,81 %.
+
+En la Figura \@ref(fig:red-grafico) se ve cómo falla cada una:
+
+- **Elman** acierta el pico de diciembre de 2025, pero se pasa en enero y febrero de 2026 y al final del periodo.
+- **Jordan** sigue bien los primeros meses, pero se queda corta en abril y mayo de 2026, como le pasó a Holt-Winters.
+
+Hay una razón para que las redes no ganen aquí: necesitan muchos datos para aprender, y esta serie tiene solo 164 meses, de los cuales los de la pandemia son atípicos. Con pocos datos, un modelo más simple como el ARIMA suele ser más estable.
+
+## Pronóstico
+
+Se entrenan de nuevo las dos redes, ahora con toda la serie, y se pronostican los siguientes 12 meses. Para comparar, se incluye el pronóstico del ARIMA del capítulo \@ref(arima):
+
+```{r red-final}
+elman_final  <- pronostico_red(elman, y)
+jordan_final <- pronostico_red(jordan, y)
+```
+
+```{r red-pronostico, fig.cap="Pronóstico de septiembre de 2026 a agosto de 2027 con las redes Elman y Jordan y con el ARIMA."}
+autoplot(window(y, start = 2022), series = "Real") +
+  autolayer(elman_final, series = "Elman") +
+  autolayer(jordan_final, series = "Jordan") +
+  autolayer(pron_arima$mean, series = "ARIMA") +
+  scale_colour_manual(values = c(Real = "black", Elman = "purple", Jordan = "orange", ARIMA = "darkgreen")) +
+  labs(x = "Año", y = "Índice", colour = "")
+```
+
+```{r red-tabla}
+tabla_redes <- data.frame(Mes = rownames(as.data.frame(pron_arima)),
+                          Elman = as.numeric(elman_final), Jordan = as.numeric(jordan_final),
+                          ARIMA = as.numeric(pron_arima$mean))
+knitr::kable(tabla_redes, digits = 1, row.names = FALSE,
+             caption = "Pronóstico del índice de ventas reales con las redes neuronales y con ARIMA (2019 = 100).")
+```
+
+Las dos redes proyectan el mismo patrón de los otros modelos: un pico en diciembre de 2026 y crecimiento hacia 2027. Pero son más prudentes que el ARIMA. El pico de diciembre queda cerca de 173, frente a 182 del ARIMA, y en agosto de 2027 el crecimiento frente a agosto de 2026 es de 3,6 % con Elman y de 5,0 % con Jordan, frente a casi 10 % con ARIMA.
+
+Esa prudencia tiene una explicación: las redes aprenden dentro del rango de valores que vieron en el entrenamiento y les cuesta pronosticar valores muy por encima del máximo histórico. Por eso tienden a frenar el crecimiento. Además, a diferencia de ARIMA y Holt-Winters, estas redes no entregan intervalos de confianza, solo un valor puntual.

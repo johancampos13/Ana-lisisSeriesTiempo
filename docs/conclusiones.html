@@ -4,18 +4,18 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Capítulo 11 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia</title>
-  <meta name="description" content="Capítulo 11 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
+  <title>Capítulo 12 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia</title>
+  <meta name="description" content="Capítulo 12 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
   <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Capítulo 11 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
+  <meta property="og:title" content="Capítulo 12 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
   <meta property="og:type" content="book" />
   
   
   
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Capítulo 11 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
+  <meta name="twitter:title" content="Capítulo 12 Conclusiones | Pronóstico de ventas reales del comercio minorista en Colombia" />
   
   
   
@@ -29,7 +29,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   
   
-<link rel="prev" href="arima.html"/>
+<link rel="prev" href="redes.html"/>
 <link rel="next" href="fuentes.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
@@ -185,7 +185,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="10.4" data-path="arima.html"><a href="arima.html#comparaci%C3%B3n-con-holt-winters"><i class="fa fa-check"></i><b>10.4</b> Comparación con Holt-Winters</a></li>
 <li class="chapter" data-level="10.5" data-path="arima.html"><a href="arima.html#pron%C3%B3stico-1"><i class="fa fa-check"></i><b>10.5</b> Pronóstico</a></li>
 </ul></li>
-<li class="chapter" data-level="11" data-path="conclusiones.html"><a href="conclusiones.html"><i class="fa fa-check"></i><b>11</b> Conclusiones</a></li>
+<li class="chapter" data-level="11" data-path="redes.html"><a href="redes.html"><i class="fa fa-check"></i><b>11</b> Redes neuronales Elman y Jordan</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="redes.html"><a href="redes.html#c%C3%B3mo-funcionan"><i class="fa fa-check"></i><b>11.1</b> Cómo funcionan</a></li>
+<li class="chapter" data-level="11.2" data-path="redes.html"><a href="redes.html#procedimiento-2"><i class="fa fa-check"></i><b>11.2</b> Procedimiento</a></li>
+<li class="chapter" data-level="11.3" data-path="redes.html"><a href="redes.html#preparaci%C3%B3n-de-los-datos"><i class="fa fa-check"></i><b>11.3</b> Preparación de los datos</a></li>
+<li class="chapter" data-level="11.4" data-path="redes.html"><a href="redes.html#varias-redes-en-lugar-de-una"><i class="fa fa-check"></i><b>11.4</b> Varias redes en lugar de una</a></li>
+<li class="chapter" data-level="11.5" data-path="redes.html"><a href="redes.html#comparaci%C3%B3n-con-los-dem%C3%A1s-modelos"><i class="fa fa-check"></i><b>11.5</b> Comparación con los demás modelos</a></li>
+<li class="chapter" data-level="11.6" data-path="redes.html"><a href="redes.html#pron%C3%B3stico-2"><i class="fa fa-check"></i><b>11.6</b> Pronóstico</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="conclusiones.html"><a href="conclusiones.html"><i class="fa fa-check"></i><b>12</b> Conclusiones</a></li>
 <li class="chapter" data-level="" data-path="fuentes.html"><a href="fuentes.html"><i class="fa fa-check"></i>Fuentes</a></li>
 </ul>
 
@@ -204,8 +213,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
           <div class="page-inner">
 
             <section class="normal" id="section-">
-<div id="conclusiones" class="section level1 hasAnchor" number="11">
-<h1><span class="header-section-number">Capítulo 11</span> Conclusiones<a href="conclusiones.html#conclusiones" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="conclusiones" class="section level1 hasAnchor" number="12">
+<h1><span class="header-section-number">Capítulo 12</span> Conclusiones<a href="conclusiones.html#conclusiones" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p><strong>Unidad 2</strong></p>
 <ul>
 <li>El promedio móvil de orden 12 elimina la estacionalidad y deja ver una tendencia creciente, con una caída en 2020 por la pandemia y otra en 2023.</li>
@@ -231,6 +240,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li>Sus residuos se comportan como ruido desde 2022. Los meses de la pandemia dejan errores grandes, por eso sus intervalos de confianza deben leerse con cuidado.</li>
 <li>Proyecta un pico de cerca de 182 en diciembre de 2026 y un crecimiento cercano al 10 % hasta agosto de 2027, más que Holt-Winters.</li>
 </ul>
+<p><strong>Avance 7 (redes neuronales Elman y Jordan)</strong></p>
+<ul>
+<li>Con los 12 meses anteriores como entradas y el promedio de 10 redes de cada tipo, la red Elman tuvo un MAPE de 2,50 % y la Jordan de 2,55 % en la prueba. Quedan al nivel de Holt-Winters, pero no superan al ARIMA.</li>
+<li>Con una serie de 164 meses y los datos atípicos de la pandemia, el ARIMA sigue siendo el modelo más preciso y el que se recomienda para pronosticar este índice.</li>
+<li>Las redes proyectan un crecimiento más moderado que el ARIMA (entre 3,6 % y 5,0 % hasta agosto de 2027) y no entregan intervalos de confianza.</li>
+</ul>
 
 </div>
             </section>
@@ -238,7 +253,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
           </div>
         </div>
       </div>
-<a href="arima.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="redes.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
 <a href="fuentes.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>

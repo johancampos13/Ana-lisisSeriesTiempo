@@ -10,4 +10,5 @@ dependencies:
   - r-ggplot2
   - r-readxl
   - r-tseries
+  - r-rsnns
   - pandoc

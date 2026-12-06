@@ -23,6 +23,7 @@ Este documento reúne los entregables del curso Análisis de Series de Tiempo. L
 - Unidad 3: transformación, descomposición, estacionariedad y diferenciación (capítulos 6 a 8).
 - Unidad 4: suavizamiento exponencial y Holt-Winters (capítulo 9).
 - Avance 5: modelos ARIMA y SARIMA (capítulo 10).
-- Conclusiones (capítulo 11).
+- Avance 7: redes neuronales Elman y Jordan (capítulo 11).
+- Conclusiones (capítulo 12).
 
 Código y datos: https://github.com/johancampos13/Ana-lisisSeriesTiempo
